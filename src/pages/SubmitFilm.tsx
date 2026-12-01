@@ -8,6 +8,7 @@ const STORAGE_KEY = "ethioflex:film-submissions";
 interface Submission {
   id: string;
   createdAt: string;
+  status: "pending" | "verified" | "listed";
   filmTitle: string;
   amharicTitle: string;
   year: string;
@@ -41,6 +42,27 @@ const LANGUAGES = [
   "Other Ethiopian language",
 ];
 
+const ATTESTATIONS = [
+  {
+    key: "complete" as const,
+    label: "This is a complete film, episode or documentary — not a trailer or highlight clip.",
+  },
+  {
+    key: "free" as const,
+    label: "It is free to watch from the publisher, with no rental or subscription wall.",
+  },
+  {
+    key: "rights" as const,
+    label: "I am the filmmaker, production company, distributor or rights holder.",
+  },
+  {
+    key: "publicSource" as const,
+    label: "The source link is public and plays the full film.",
+  },
+];
+
+type AttestationKey = (typeof ATTESTATIONS)[number]["key"];
+
 const emptyForm = {
   filmTitle: "",
   amharicTitle: "",
@@ -61,7 +83,11 @@ function loadSubmissions(): Submission[] {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as Submission[]) : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed.map((item) => ({
+      ...item,
+      status: item?.status ?? "pending",
+    })) as Submission[];
   } catch {
     return [];
   }
@@ -80,6 +106,23 @@ function newId() {
     return crypto.randomUUID();
   }
   return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function statusLabel(status: Submission["status"]) {
+  switch (status) {
+    case "listed":
+      return "Listed in catalog";
+    case "verified":
+      return "Verified";
+    default:
+      return "Pending verification";
+  }
+}
+
+function mailtoLink(s: Submission) {
+  const subject = encodeURIComponent(`Film submission: ${s.filmTitle}`);
+  const body = encodeURIComponent(submissionText(s));
+  return `mailto:?subject=${subject}&body=${body}`;
 }
 
 function formatDate(iso: string) {
@@ -118,10 +161,17 @@ function submissionText(s: Submission) {
 export function SubmitFilm() {
   usePageTitle("Submit a film");
   const [form, setForm] = useState(emptyForm);
+  const [attestations, setAttestations] = useState<Record<AttestationKey, boolean>>({
+    complete: false,
+    free: false,
+    rights: false,
+    publicSource: false,
+  });
   const [errors, setErrors] = useState<Partial<Record<keyof typeof emptyForm, string>>>({});
   const [submissions, setSubmissions] = useState<Submission[]>(() => loadSubmissions());
   const [justSubmitted, setJustSubmitted] = useState<Submission | null>(null);
   const [copied, setCopied] = useState(false);
+  const [attestationError, setAttestationError] = useState(false);
 
   const sortedSubmissions = useMemo(
     () => [...submissions].sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
@@ -161,7 +211,9 @@ export function SubmitFilm() {
       next.year = "Use a 4-digit year.";
     }
     setErrors(next);
-    return Object.keys(next).length === 0;
+    const allAttested = ATTESTATIONS.every((a) => attestations[a.key]);
+    setAttestationError(!allAttested);
+    return Object.keys(next).length === 0 && allAttested;
   };
 
   const handleSubmit = (event: FormEvent) => {
@@ -170,6 +222,7 @@ export function SubmitFilm() {
     const submission: Submission = {
       id: newId(),
       createdAt: new Date().toISOString(),
+      status: "pending",
       filmTitle: form.filmTitle.trim(),
       amharicTitle: form.amharicTitle.trim(),
       year: form.year.trim(),
@@ -188,6 +241,8 @@ export function SubmitFilm() {
     saveSubmissions(next);
     setJustSubmitted(submission);
     setForm(emptyForm);
+    setAttestations({ complete: false, free: false, rights: false, publicSource: false });
+    setAttestationError(false);
     setCopied(false);
   };
 
@@ -255,8 +310,10 @@ export function SubmitFilm() {
             <div className="sf-success-body">
               <h2>Submission received</h2>
               <p>
-                <strong>{justSubmitted.filmTitle}</strong> has been saved. EthioFlex will use the source
-                link to find and verify the film on your public page.
+                <strong>{justSubmitted.filmTitle}</strong> has been saved with status{" "}
+                <strong>Pending verification</strong>. EthioFlex checks the source link against your public
+                page before it is listed. Use “Send to EthioFlex” or “Copy submission details” to share it
+                with the team.
               </p>
               <div className="sf-success-actions">
                 <button
@@ -266,6 +323,9 @@ export function SubmitFilm() {
                 >
                   {copied ? "Copied to clipboard" : "Copy submission details"}
                 </button>
+                <a className="sf-btn sf-btn-ghost" href={mailtoLink(justSubmitted)}>
+                  Send to EthioFlex
+                </a>
                 <button type="button" className="sf-btn sf-btn-ghost" onClick={handleReset}>
                   Submit another film
                 </button>
@@ -438,6 +498,30 @@ export function SubmitFilm() {
               </label>
             </div>
 
+            <fieldset className="sf-attestations">
+              <legend className="sf-attestations-title">
+                Eligibility — confirm all four <em>*</em>
+              </legend>
+              <p className="sf-attestations-hint">
+                These are the same rules EthioFlex checks before a film is listed. Every box must be ticked.
+              </p>
+              {ATTESTATIONS.map((a) => (
+                <label key={a.key} className="sf-attest">
+                  <input
+                    type="checkbox"
+                    checked={attestations[a.key]}
+                    onChange={(e) =>
+                      setAttestations((prev) => ({ ...prev, [a.key]: e.target.checked }))
+                    }
+                  />
+                  <span>{a.label}</span>
+                </label>
+              ))}
+              {attestationError ? (
+                <span className="sf-error">Please confirm all four eligibility requirements.</span>
+              ) : null}
+            </fieldset>
+
             <div className="sf-form-actions">
               <button type="submit" className="sf-btn sf-btn-primary">
                 <PlusIcon size={16} />
@@ -463,7 +547,8 @@ export function SubmitFilm() {
               <span className="sf-kicker">Your submissions</span>
               <h2>Saved on this device.</h2>
               <p>
-                These are stored locally in your browser. Use “Copy” to share the details.
+                Stored locally on this device, newest first. Status shows whether EthioFlex has verified the
+                source yet. Use “Send” or “Copy” to share the details with the team.
               </p>
             </div>
 
@@ -492,7 +577,14 @@ export function SubmitFilm() {
                     </a>
                   </div>
                   <div className="sf-submission-side">
+                    <span className={`sf-status sf-status-${s.status}`}>{statusLabel(s.status)}</span>
                     <span className="sf-submission-date">{formatDate(s.createdAt)}</span>
+                    <a
+                      className="sf-btn sf-btn-quiet"
+                      href={mailtoLink(s)}
+                    >
+                      Send
+                    </a>
                     <button
                       type="button"
                       className="sf-btn sf-btn-quiet"

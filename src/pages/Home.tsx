@@ -69,7 +69,7 @@ export function Home() {
   useEffect(() => {
     if (slides.length < 2) return;
     const timer = window.setInterval(() => {
-      if (!document.hidden && !paused) {
+      if (!paused) {
         setSliding(true);
         window.setTimeout(() => {
           setHeroIndex((prev) => (prev + 1) % slides.length);

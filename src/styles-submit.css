@@ -515,3 +515,81 @@
     flex: 1;
   }
 }
+/* ------------------------------------------------------------ attestations */
+
+.sf-attestations {
+  margin-top: 22px;
+  padding: 16px 18px;
+  border-radius: 10px;
+  border: 1px solid #262626;
+  background: #101010;
+}
+
+.sf-attestations-title {
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sf-attestations-title em {
+  color: var(--red);
+  font-style: normal;
+}
+
+.sf-attestations-hint {
+  margin: 6px 0 12px;
+  color: #8c8c8c;
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.sf-attest {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  color: #d0d0d0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.sf-attest input {
+  margin-top: 3px;
+  accent-color: var(--red);
+}
+
+/* ------------------------------------------------------------ status */
+
+.sf-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #2a2a2a;
+  color: #b3b3b3;
+}
+
+.sf-status-pending {
+  background: rgba(229, 9, 20, 0.14);
+  color: #ff8a80;
+  border: 1px solid rgba(229, 9, 20, 0.3);
+}
+
+.sf-status-verified {
+  background: rgba(70, 211, 105, 0.14);
+  color: #7ee7a0;
+  border: 1px solid rgba(70, 211, 105, 0.3);
+}
+
+.sf-status-listed {
+  background: rgba(70, 211, 105, 0.18);
+  color: #46d369;
+  border: 1px solid rgba(70, 211, 105, 0.45);
+}
