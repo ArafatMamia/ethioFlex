@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FEATURED, TITLES, displayName, getTitle, viewsLabel, yearLabel } from "../data/catalog";
 import { useList } from "../lib/list";
@@ -25,6 +25,9 @@ export function Home() {
   const { isSaved, toggle } = useList();
   const { canInstall, installed, install } = usePWA();
   const [resume, setResume] = useState<WatchProgress | undefined>(() => getResumeProgress());
+  const [heroIndex, setHeroIndex] = useState(0);
+  const [sliding, setSliding] = useState(false);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const refresh = () => setResume(getResumeProgress());
@@ -41,16 +44,41 @@ export function Home() {
   const resumeTitle = resume ? getTitle(resume.id) : undefined;
   const amharic = TITLES.filter((title) => title.languages.includes("Amharic"));
 
-  const hero =
+  const heroSlides =
     [...amharic]
       .filter((title) => title.views !== undefined)
-      .sort((a, b) => (b.views ?? 0) - (a.views ?? 0))[0] ?? FEATURED;
+      .sort((a, b) => (b.views ?? 0) - (a.views ?? 0))
+      .slice(0, 6);
+  const slides = heroSlides.length > 0 ? heroSlides : [FEATURED];
+  const hero = slides[heroIndex % slides.length] ?? FEATURED;
   const heroSaved = isSaved(hero.id);
   const heroGenres = hero.genres.length > 0 ? hero.genres.slice(0, 2).join(" / ") : hero.kind;
   const heroViews = viewsLabel(hero.views);
   const heroSynopsis = hero.synopsisIsGenerated
     ? "A complete Amharic feature, free to watch from its original publisher."
     : hero.synopsis.replace(/\s+/g, " ").slice(0, 260);
+
+  const goToHero = useCallback((index: number) => {
+    setSliding(true);
+    window.setTimeout(() => {
+      setHeroIndex(((index % slides.length) + slides.length) % slides.length);
+      setSliding(false);
+    }, 320);
+  }, [slides.length]);
+
+  useEffect(() => {
+    if (slides.length < 2) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden && !paused) {
+        setSliding(true);
+        window.setTimeout(() => {
+          setHeroIndex((prev) => (prev + 1) % slides.length);
+          setSliding(false);
+        }, 320);
+      }
+    }, 8000);
+    return () => window.clearInterval(timer);
+  }, [slides.length, paused]);
 
   const byViews = (list: typeof TITLES) =>
     [...list].sort((a, b) => (b.views ?? 0) - (a.views ?? 0) || a.name.localeCompare(b.name));
@@ -109,13 +137,39 @@ export function Home() {
 
   return (
     <div className="home-v2">
-      <section className="hero-v2" aria-labelledby="hero-v2-title">
+      <section
+        className={`hero-v2${sliding ? " is-sliding" : ""}`}
+        aria-labelledby="hero-v2-title"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+      >
         <div
           className="hero-v2-bg"
           style={{ backgroundImage: `url(${hero.poster})` }}
           aria-hidden="true"
         />
         <div className="hero-v2-scrim" aria-hidden="true" />
+
+        {slides.length > 1 ? (
+          <>
+            <button
+              type="button"
+              className="hero-nav hero-nav-prev"
+              aria-label="Previous featured film"
+              onClick={() => goToHero(heroIndex - 1)}
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              className="hero-nav hero-nav-next"
+              aria-label="Next featured film"
+              onClick={() => goToHero(heroIndex + 1)}
+            >
+              ›
+            </button>
+          </>
+        ) : null}
 
         <div className="hero-v2-inner">
           <div className="hero-v2-copy">
@@ -179,6 +233,22 @@ export function Home() {
               </Link>
             </div>
           </div>
+
+          {slides.length > 1 ? (
+            <div className="hero-dots" role="tablist" aria-label="Featured films">
+              {slides.map((s, i) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === heroIndex}
+                  aria-label={`Show ${displayName(s)}`}
+                  className={`hero-dot${i === heroIndex ? " is-active" : ""}`}
+                  onClick={() => goToHero(i)}
+                />
+              ))}
+            </div>
+          ) : null}
         </div>
       </section>
 

@@ -38,7 +38,7 @@ export function Watch() {
         <div className="empty-state">
           <h2>Nothing to play</h2>
           <p>This title is no longer available.</p>
-          <Link to="/browse" className="btn-primary">
+          <Link to="/explore" className="btn-primary">
             Browse the catalog
           </Link>
         </div>
@@ -168,13 +168,6 @@ export function Watch() {
         </div>
 
         <aside className="tpanel">
-          <div className="tpanel-topline">
-            <span className="tkicker">
-              <span className="tdot" aria-hidden="true" />
-              Now playing • {title.category}
-            </span>
-            <span className="tchip">{title.rating}</span>
-          </div>
 
           <h1 id="watch-title">{displayName(title)}</h1>
           {title.amharic ? (
@@ -208,16 +201,18 @@ export function Watch() {
                 </a>
               ) : null}
             </div>
-            <button
-              type="button"
-              className={`tbtn tbtn-party${partyOpen ? " is-open" : ""}`}
-              aria-pressed={partyOpen}
-              onClick={() => setPartyOpen((current) => !current)}
-            >
-              <GlobeIcon size={18} />
-              {partyOpen ? "Close diaspora chat" : "Watch party & diaspora chat"}
-              <span className="tbtn-party-dot" aria-hidden="true" />
-            </button>
+            {!partyOpen ? (
+              <button
+                type="button"
+                className="tbtn tbtn-party"
+                aria-pressed={false}
+                onClick={() => setPartyOpen(true)}
+              >
+                <GlobeIcon size={18} />
+                Watch party & diaspora chat
+                <span className="tbtn-party-dot" aria-hidden="true" />
+              </button>
+            ) : null}
           </div>
 
           <dl className="tfact-list">

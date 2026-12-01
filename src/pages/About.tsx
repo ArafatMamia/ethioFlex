@@ -243,8 +243,8 @@ export function About() {
             all of these rules:
           </p>
           <ul className="check-list">
-            <li>100,000 views or more on the publisher&apos;s channel</li>
-            <li>45 minutes or longer, so the record is an actual full film rather than a clip</li>
+            <li>50,000 views or more on the publisher&apos;s channel</li>
+            <li>30 minutes or longer, so the record is an actual full film rather than a clip</li>
             <li>Likes checked as an engagement signal, and the video still publicly playable</li>
             <li>Embedding enabled by the publisher, whenever the film is played inside EthioFlex</li>
             <li>A stated Amharic language and an authorized upload on a public publisher channel</li>

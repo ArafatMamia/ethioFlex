@@ -44,7 +44,7 @@ export function Browse() {
             by genre, language and year. No subscription, no re-uploads.
           </p>
           <p className="hub-source-note">
-            Collected from official Ethiopian publisher channels · 100k+ views · 45 min+
+            Collected from official Ethiopian publisher channels · 50k+ views · 30 min+
           </p>
           <div className="hub-actions">
             <Link to="/explore" className="btn-primary">

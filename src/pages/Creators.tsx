@@ -128,7 +128,7 @@ export function Creators() {
                 <SparkIcon size={19} />
                 See how listing works
               </a>
-              <Link className="c-btn" to="/browse">
+              <Link className="c-btn" to="/explore">
                 <PlayIcon size={17} />
                 Browse the catalog
               </Link>

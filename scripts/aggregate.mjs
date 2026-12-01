@@ -38,8 +38,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 60,
-    maxPages: 6,
+    limit: 500,
+    maxPages: 60,
     rights: "Official publisher upload",
   },
   {
@@ -50,8 +50,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 40,
-    maxPages: 4,
+    limit: 500,
+    maxPages: 60,
     rights: "Official publisher upload",
   },
   {
@@ -62,8 +62,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 40,
-    maxPages: 4,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -73,8 +73,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 40,
-    maxPages: 4,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -84,8 +84,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 30,
-    maxPages: 3,
+    limit: 500,
+    maxPages: 60,
   },
   // Verified production and distribution channels: each describes itself as a film
   // producer or distributor, unlike TV networks and archive-style re-upload channels.
@@ -97,8 +97,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 140,
-    maxPages: 30,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -108,8 +108,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 50,
-    maxPages: 12,
+    limit: 500,
+    maxPages: 60,
     rights: "Official distributor upload",
   },
   {
@@ -120,8 +120,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 30,
-    maxPages: 8,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -131,8 +131,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 15,
-    maxPages: 4,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -142,8 +142,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 10,
-    maxPages: 3,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -153,8 +153,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 10,
-    maxPages: 3,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -164,8 +164,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 5,
-    maxPages: 2,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -175,8 +175,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 35,
-    maxPages: 3,
+    limit: 500,
+    maxPages: 60,
     rights: "Official distributor upload",
   },
   {
@@ -187,8 +187,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 20,
-    maxPages: 3,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -198,8 +198,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 15,
-    maxPages: 3,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -209,8 +209,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 10,
-    maxPages: 2,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -220,8 +220,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 10,
-    maxPages: 2,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -231,8 +231,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 8,
-    maxPages: 2,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -242,8 +242,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 6,
-    maxPages: 2,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -253,8 +253,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 5,
-    maxPages: 2,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -264,8 +264,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 6,
-    maxPages: 2,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -275,8 +275,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 5,
-    maxPages: 2,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -286,8 +286,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 4,
-    maxPages: 2,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -297,8 +297,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 4,
-    maxPages: 2,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -308,8 +308,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 3,
-    maxPages: 2,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -319,8 +319,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 3,
-    maxPages: 2,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -330,8 +330,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 3,
-    maxPages: 2,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -341,8 +341,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 100,
-    maxPages: 12,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -352,8 +352,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 100,
-    maxPages: 12,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -363,8 +363,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 100,
-    maxPages: 12,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -374,8 +374,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 100,
-    maxPages: 12,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -385,8 +385,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 100,
-    maxPages: 12,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -396,8 +396,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 100,
-    maxPages: 12,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -407,8 +407,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 80,
-    maxPages: 12,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -418,8 +418,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 80,
-    maxPages: 15,
+    limit: 500,
+    maxPages: 60,
     rights: "Channel upload",
   },
   {
@@ -430,8 +430,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 60,
-    maxPages: 10,
+    limit: 500,
+    maxPages: 60,
     rights: "Channel upload",
   },
   {
@@ -442,8 +442,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 60,
-    maxPages: 10,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -453,8 +453,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 40,
-    maxPages: 8,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -464,8 +464,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 40,
-    maxPages: 6,
+    limit: 500,
+    maxPages: 60,
     rights: "Channel upload",
   },
   {
@@ -476,8 +476,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 60,
-    maxPages: 15,
+    limit: 500,
+    maxPages: 60,
     rights: "Channel upload",
   },
   {
@@ -488,8 +488,8 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 30,
-    maxPages: 6,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -499,8 +499,30 @@ const SOURCES = [
     category: "Ethiopian",
     country: "Ethiopia",
     language: "Amharic",
-    limit: 30,
-    maxPages: 5,
+    limit: 500,
+    maxPages: 60,
+  },
+  {
+    platform: "YouTube",
+    name: "Engocha cinema",
+    channelId: "UC82vhmtk4WS9Ed_6FQkqTbA",
+    url: "https://www.youtube.com/@Engochacinema",
+    category: "Ethiopian",
+    country: "Ethiopia",
+    language: "Amharic",
+    limit: 500,
+    maxPages: 60,
+  },
+  {
+    platform: "YouTube",
+    name: "Libe Cinema",
+    channelId: "UCfsrIelpyNIJsuZz6ZStuBQ",
+    url: "https://www.youtube.com/@Libe_Cinema",
+    category: "Ethiopian",
+    country: "Ethiopia",
+    language: "Amharic",
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -510,8 +532,8 @@ const SOURCES = [
     category: "Bollywood",
     country: "India",
     language: "Hindi",
-    limit: 120,
-    maxPages: 12,
+    limit: 500,
+    maxPages: 60,
   },
   {
     platform: "YouTube",
@@ -521,8 +543,8 @@ const SOURCES = [
     category: "Bollywood",
     country: "India",
     language: "Hindi",
-    limit: 40,
-    maxPages: 3,
+    limit: 500,
+    maxPages: 60,
   },
 ];
 
@@ -540,12 +562,12 @@ const ARCHIVE_SOURCES = [
     // Pre-1929 films are public domain by age, so the uploader's rights do not matter.
     query:
       "collection:feature_films AND mediatype:movies AND year:[1900 TO 1928] AND downloads:[25000 TO *]",
-    limit: 160,
+    limit: 500,
   },
 ];
 
 /** A title must look like a complete film, not an episode, clip or trailer. */
-const FILM_SIGNAL = /full\b.*\b(movie|film)|ሙሉ\s*ፊልም|feature\s*film|documentary/i;
+const FILM_SIGNAL = /full\b.*\b(movie|film)|ሙሉ\s*ፊልም|feature\s*film|documentary|\b(movie|film|ፊልም)\b/i;
 const REJECT =
   /\b(trailer|teaser|promo|clip|scene|song|music video|shorts?|reaction|interview|behind the scenes|making of|highlights|recap|compilation|podcast)\b|ክፍል|\bpart\s*\d+|episode\s*\d+|E\d{1,3}\b|[▶►]\s*\d+\s*$/i;
 /** Keeps the catalog family-friendly. */
@@ -695,8 +717,8 @@ async function feedUrl(source) {
 }
 
 /** Strict fetching rules: only popular, long, embeddable publisher uploads. */
-const MIN_VIEWS = 100_000;
-const MIN_SECONDS = 45 * 60;
+const MIN_VIEWS = 50_000;
+const MIN_SECONDS = 30 * 60;
 const MIN_LIKES = 100;
 /** Archive measures downloads, not views: every pre-1929 feature is under 100k (The Ten Commandments has 78k). */
 const MIN_ARCHIVE_DOWNLOADS = 25_000;

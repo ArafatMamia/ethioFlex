@@ -3451,6 +3451,84 @@ p {
   color: #fff;
 }
 
+/* hero carousel */
+
+.hero-v2-bg,
+.hero-v2-copy {
+  transition: opacity 0.32s ease, transform 0.32s ease;
+}
+
+.hero-v2.is-sliding .hero-v2-bg {
+  opacity: 0.3;
+  transform: scale(1.07);
+}
+
+.hero-v2.is-sliding .hero-v2-copy {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.hero-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  padding: 0 0 4px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.hero-nav:hover {
+  background: rgba(0, 0, 0, 0.78);
+  border-color: #fff;
+}
+
+.hero-nav-prev {
+  left: clamp(10px, 2vw, 26px);
+}
+
+.hero-nav-next {
+  right: clamp(10px, 2vw, 26px);
+}
+
+.hero-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.hero-dot {
+  width: 22px;
+  height: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+  transition: background 0.2s ease, width 0.2s ease;
+}
+
+.hero-dot:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.hero-dot.is-active {
+  width: 34px;
+  background: var(--red);
+}
+
 /* quick language pills */
 
 .home-v2-pills {

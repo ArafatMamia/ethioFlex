@@ -821,3 +821,15 @@
 .wp-dock .wp-empty {
   min-height: 120px;
 }
+
+/* Closed room: keep the player mounted (no remount) but give it the full width. */
+.watchroom.is-closed {
+  flex-direction: column;
+  gap: 0;
+}
+
+.watchroom.is-closed .watchroom-main {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+}

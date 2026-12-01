@@ -36,7 +36,7 @@ export function MyList() {
           <h2>Your list is empty</h2>
           <p>Tap “My List” on any title to keep it here. Your list is stored on this device.</p>
           <div className="empty-actions">
-            <Link to="/browse" className="btn-primary">
+            <Link to="/explore" className="btn-primary">
               Browse the catalog
             </Link>
             <Link to="/search" className="btn-secondary">

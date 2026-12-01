@@ -111,10 +111,9 @@ export function WatchRoom({ title, open, onClose, children }: Props) {
     setLayout((current) => ({ ...current, split: clamp(current.split + (grow ? step : -step)) }));
   };
 
-  if (!open) return <>{children}</>;
-
   const className = [
     "watchroom",
+    open ? "" : "is-closed",
     layout.stacked ? "is-stacked" : "",
     layout.side === "left" ? "is-chat-first" : "",
     dragging ? "is-dragging" : "",
@@ -130,7 +129,7 @@ export function WatchRoom({ title, open, onClose, children }: Props) {
     >
       <div className="watchroom-main">{children}</div>
 
-      {layout.stacked ? null : (
+      {open && !layout.stacked ? (
         <div
           className="watchroom-grip"
           role="separator"
@@ -146,9 +145,10 @@ export function WatchRoom({ title, open, onClose, children }: Props) {
         >
           <span aria-hidden="true" />
         </div>
-      )}
+      ) : null}
 
-      <aside className="watchroom-chat" aria-label="Diaspora chat while watching">
+      {open ? (
+        <aside className="watchroom-chat" aria-label="Diaspora chat while watching">
         <div className="watchroom-bar">
           <span className="watchroom-bar-label">Arrange</span>
           <div className="watchroom-tools">
@@ -174,6 +174,7 @@ export function WatchRoom({ title, open, onClose, children }: Props) {
 
         <WatchPartyModal title={title} open onClose={onClose} variant="dock" />
       </aside>
+      ) : null}
     </div>
   );
 }
