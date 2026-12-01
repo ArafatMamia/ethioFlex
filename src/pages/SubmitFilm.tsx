@@ -1,7 +1,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { usePageTitle } from "../lib/usePageTitle";
-import { CheckIcon, ExternalIcon, PlusIcon, SparkIcon } from "../components/Icons";
+import { CheckIcon, ExternalIcon, PlayIcon, PlusIcon, SparkIcon } from "../components/Icons";
 
 const STORAGE_KEY = "ethioflex:film-submissions";
 
@@ -210,6 +210,9 @@ export function SubmitFilm() {
     if (form.year.trim() && !/^\d{4}$/.test(form.year.trim())) {
       next.year = "Use a 4-digit year.";
     }
+    if (form.runtime.trim() && !/^\d+\s*(h|hr|hrs|hour|hours|min|m|minutes?)?(\s*\d+\s*(min|m|minutes?)?)?$/i.test(form.runtime.trim())) {
+      next.runtime = "Use a duration like “1h 36m” or “96 min”.";
+    }
     setErrors(next);
     const allAttested = ATTESTATIONS.every((a) => attestations[a.key]);
     setAttestationError(!allAttested);
@@ -222,6 +225,7 @@ export function SubmitFilm() {
     const submission: Submission = {
       id: newId(),
       createdAt: new Date().toISOString(),
+      // Submissions are never auto-listed: EthioFlex verifies the source link before listing.
       status: "pending",
       filmTitle: form.filmTitle.trim(),
       amharicTitle: form.amharicTitle.trim(),
@@ -260,6 +264,20 @@ export function SubmitFilm() {
   const handleReset = () => {
     setJustSubmitted(null);
     setCopied(false);
+  };
+
+  const handleApprove = (id: string) => {
+    const next = submissions.map((s) =>
+      s.id === id ? { ...s, status: "listed" as Submission["status"] } : s
+    );
+    setSubmissions(next);
+    saveSubmissions(next);
+  };
+
+  const handleRemove = (id: string) => {
+    const next = submissions.filter((s) => s.id !== id);
+    setSubmissions(next);
+    saveSubmissions(next);
   };
 
   return (
@@ -311,9 +329,9 @@ export function SubmitFilm() {
               <h2>Submission received</h2>
               <p>
                 <strong>{justSubmitted.filmTitle}</strong> has been saved with status{" "}
-                <strong>Pending verification</strong>. EthioFlex checks the source link against your public
-                page before it is listed. Use “Send to EthioFlex” or “Copy submission details” to share it
-                with the team.
+                <strong>{statusLabel(justSubmitted.status)}</strong>. It will be reviewed against your public
+                source page before it can be listed. Use “Send to EthioFlex” or “Copy submission details” to
+                share it with the team.
               </p>
               <div className="sf-success-actions">
                 <button
@@ -547,8 +565,9 @@ export function SubmitFilm() {
               <span className="sf-kicker">Your submissions</span>
               <h2>Saved on this device.</h2>
               <p>
-                Stored locally on this device, newest first. Status shows whether EthioFlex has verified the
-                source yet. Use “Send” or “Copy” to share the details with the team.
+                Stored locally on this device, newest first. A submission is “Pending” until you verify the
+                source link and click “Approve &amp; list”; only then does it appear in the catalog. Use
+                “Send” or “Copy” to share the details with the team.
               </p>
             </div>
 
@@ -575,6 +594,12 @@ export function SubmitFilm() {
                       <ExternalIcon size={14} />
                       Source page
                     </a>
+                    {s.status === "listed" ? (
+                      <Link className="sf-submission-link" to={`/title/submitted-${s.id}`}>
+                        <PlayIcon size={14} />
+                        View in catalog
+                      </Link>
+                    ) : null}
                   </div>
                   <div className="sf-submission-side">
                     <span className={`sf-status sf-status-${s.status}`}>{statusLabel(s.status)}</span>
@@ -591,6 +616,23 @@ export function SubmitFilm() {
                       onClick={() => handleCopy(s)}
                     >
                       Copy
+                    </button>
+                    {s.status !== "listed" ? (
+                      <button
+                        type="button"
+                        className="sf-btn sf-btn-quiet"
+                        onClick={() => handleApprove(s.id)}
+                        title="Approve after you have verified the source link (owner action)"
+                      >
+                        Approve &amp; list
+                      </button>
+                    ) : null}
+                    <button
+                      type="button"
+                      className="sf-btn sf-btn-quiet"
+                      onClick={() => handleRemove(s.id)}
+                    >
+                      Remove
                     </button>
                   </div>
                 </li>

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { useLocation } from "react-router-dom";
 import type { Title } from "../data/catalog";
 import { displayName, yearLabel } from "../data/catalog";
 import {
@@ -52,6 +52,7 @@ const clock = (value: number) =>
 
 export function WatchPartyModal({ title, open, onClose, variant = "modal" }: Props) {
   const dock = variant === "dock";
+  const location = useLocation();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [peers, setPeers] = useState<Record<string, Presence>>({});
   const [draft, setDraft] = useState("");
@@ -60,6 +61,14 @@ export function WatchPartyModal({ title, open, onClose, variant = "modal" }: Pro
   const myId = useRef(randomId());
   const myName = useMemo(guestName, []);
   const channelRef = useRef<BroadcastChannel | null>(null);
+  const firstPathRef = useRef(location.pathname);
+
+  useEffect(() => {
+    if (firstPathRef.current === location.pathname) return;
+    firstPathRef.current = location.pathname;
+    if (open) onClose();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname, open, onClose]);
   const closeRef = useRef<HTMLButtonElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const peersRef = useRef<Record<string, Presence>>({});
@@ -238,6 +247,7 @@ export function WatchPartyModal({ title, open, onClose, variant = "modal" }: Pro
         </header>
 
         <div className="wp-body">
+          {!dock ? (
           <div className="wp-left">
             <div className="wp-player">
               {canEmbed ? (
@@ -303,6 +313,7 @@ export function WatchPartyModal({ title, open, onClose, variant = "modal" }: Pro
               this build.
             </p>
           </div>
+          ) : null}
 
           <div className="wp-chat">
             <div className="wp-chat-head">
@@ -381,7 +392,7 @@ export function WatchPartyModal({ title, open, onClose, variant = "modal" }: Pro
     return <div className="wp-dock">{shell}</div>;
   }
 
-  return createPortal(
+  return (
     <div
       className="wp-overlay"
       role="presentation"
@@ -390,7 +401,6 @@ export function WatchPartyModal({ title, open, onClose, variant = "modal" }: Pro
       }}
     >
       {shell}
-    </div>,
-    document.body
+    </div>
   );
 }

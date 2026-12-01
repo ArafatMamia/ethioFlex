@@ -27,6 +27,7 @@ export function TitleDetail() {
 
   useEffect(() => {
     setTab("related");
+    setPartyOpen(false);
   }, [id]);
 
   if (!title) {

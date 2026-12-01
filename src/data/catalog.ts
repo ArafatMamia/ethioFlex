@@ -594,7 +594,92 @@ const SODERE_TITLES: Title[] = (sodere as AggregatedCatalog).titles.map(toTitle)
 const LIVE_TITLES: Title[] = [...AGGREGATED_TITLES, ...SODERE_TITLES].filter(isAmharicCinema);
 
 /** The app is driven by live aggregated data; the demo catalog is an offline fallback. */
-export const TITLES: Title[] = LIVE_TITLES.length > 0 ? LIVE_TITLES : DEMO_TITLES;
+interface SubmittedFilm {
+  id: string;
+  createdAt: string;
+  status: "pending" | "verified" | "listed";
+  filmTitle: string;
+  amharicTitle?: string;
+  year?: string;
+  runtime?: string;
+  genre?: string;
+  language?: string;
+  sourceUrl: string;
+  publisher?: string;
+  synopsis?: string;
+}
+
+function loadSubmittedTitles(): Title[] {
+  try {
+    const raw = localStorage.getItem("ethioflex:film-submissions");
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    const titles: Title[] = [];
+    for (const item of parsed as SubmittedFilm[]) {
+      if (!item || item.status !== "listed") continue;
+      const language = item.language ?? "Amharic";
+      const isAmharic = /amharic/i.test(language);
+      if (!isAmharic) continue;
+      const yearNum = item.year ? parseInt(item.year, 10) : 0;
+      const year = Number.isFinite(yearNum) && yearNum > 0 ? yearNum : new Date().getFullYear();
+      const yearStated = Boolean(item.year && /^\d{4}$/.test(item.year));
+      const name = item.filmTitle.trim();
+      const amharic = item.amharicTitle?.trim() || undefined;
+      const initial = (amharic || name || "?").trim().charAt(0).toUpperCase();
+      const poster = `data:image/svg+xml;utf8,${encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180"><rect width="320" height="180" fill="#1c1b1b"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#e50914" font-size="64" font-family="sans-serif">${initial}</text></svg>`
+      )}`;
+      const genres = item.genre && item.genre !== "Other" ? [item.genre] : [];
+      const languages = language.includes("subtitle") ? ["Amharic"] : [language.split(" ")[0] || "Amharic"];
+      titles.push({
+        id: `submitted-${item.id}`,
+        name,
+        amharic,
+        kind: "Film",
+        category: "Ethiopian",
+        country: "Ethiopia",
+        year,
+        runtime: item.runtime?.trim() || "—",
+        rating: "Not rated",
+        genres,
+        languages,
+        subtitles: [],
+        synopsis: item.synopsis?.trim() || "Submitted by the rights holder. Plays at the original source.",
+        director: item.publisher?.trim() || "Rights holder",
+        cast: [],
+        poster,
+        tone: "#2f6f86",
+        landscape: true,
+        publishedAt: item.createdAt,
+        yearIsUpload: !yearStated,
+        yearUnstated: !yearStated,
+        rights: "Submitted by rights holder",
+        sourceName: item.publisher?.trim() || "Submitted",
+        sourcePlatform: "Submitted",
+        playback: {
+          provider: item.publisher?.trim() || "Submitted",
+          mode: "embed",
+          url: item.sourceUrl.trim(),
+          externalUrl: item.sourceUrl.trim(),
+          note: "Submitted film · plays at the original source",
+        },
+        capabilities: {
+          streaming: false,
+          download: false,
+          externalPlayback: true,
+          embedding: false,
+        },
+      });
+    }
+    return titles;
+  } catch {
+    return [];
+  }
+}
+
+export const TITLES: Title[] =
+  (LIVE_TITLES.length > 0 ? LIVE_TITLES : DEMO_TITLES).concat(loadSubmittedTitles());
 
 export const CATALOG_GENERATED_AT: string | undefined = LIVE_TITLES.length > 0 ? aggregated.generatedAt : undefined;
 

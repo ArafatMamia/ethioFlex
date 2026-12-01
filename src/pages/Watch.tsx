@@ -30,6 +30,7 @@ export function Watch() {
 
   useEffect(() => {
     setTab("next");
+    setPartyOpen(false);
   }, [id]);
 
   if (!title) {
@@ -148,23 +149,6 @@ export function Watch() {
             )}
           </div>
           </WatchRoom>
-
-          <div className="tstrip">
-            <span className="tstrip-icon">
-              <SparkIcon size={20} />
-            </span>
-            <div className="tstrip-copy">
-              <p>
-                <strong>100% free. No account required to watch.</strong> Streaming from the publisher's own
-                player.
-              </p>
-              <p>
-                {views ? `${views} views on the publisher's channel. ` : ""}
-                {title.rights ?? "Linked to its original source"}. EthioFlex never re-uploads films.
-              </p>
-            </div>
-            <span className="tchip tchip-green">No subscription</span>
-          </div>
         </div>
 
         <aside className="tpanel">
@@ -215,20 +199,6 @@ export function Watch() {
             ) : null}
           </div>
 
-          <dl className="tfact-list">
-            <div>
-              <dt>Rights</dt>
-              <dd>{title.rights ?? "Source-linked"}</dd>
-            </div>
-            <div>
-              <dt>Downloads</dt>
-              <dd>
-                {title.capabilities.download && title.downloadUrl
-                  ? "Offered by the publisher — saved straight to your device"
-                  : "Not offered by this publisher"}
-              </dd>
-            </div>
-          </dl>
         </aside>
       </section>
 
