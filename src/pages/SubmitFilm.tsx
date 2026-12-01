@@ -122,7 +122,7 @@ function statusLabel(status: Submission["status"]) {
 function mailtoLink(s: Submission) {
   const subject = encodeURIComponent(`Film submission: ${s.filmTitle}`);
   const body = encodeURIComponent(submissionText(s));
-  return `mailto:?subject=${subject}&body=${body}`;
+  return `mailto:arafmamia001@gmail.com?subject=${subject}&body=${body}`;
 }
 
 function formatDate(iso: string) {

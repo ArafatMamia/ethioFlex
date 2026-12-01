@@ -4,6 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import { PWAProvider } from "./lib/pwa";
 import { ListProvider } from "./lib/list";
+import { LanguageProvider } from "./lib/i18n";
 import "./styles.css";
 import "./styles-title.css";
 import "./styles-explore.css";
@@ -18,9 +19,11 @@ createRoot(container).render(
   <StrictMode>
     <BrowserRouter>
       <PWAProvider>
-        <ListProvider>
-          <App />
-        </ListProvider>
+        <LanguageProvider>
+          <ListProvider>
+            <App />
+          </ListProvider>
+        </LanguageProvider>
       </PWAProvider>
     </BrowserRouter>
   </StrictMode>

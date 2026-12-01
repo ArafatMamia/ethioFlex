@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { usePWA } from "../lib/pwa";
+import { useLang } from "../lib/i18n";
 import {
   BookmarkIcon,
   CompassIcon,
@@ -12,16 +13,17 @@ import {
 } from "./Icons";
 
 const NAV = [
-  { to: "/", label: "Home" },
-  { to: "/explore", label: "Explore & Search" },
-  { to: "/creators", label: "Filmmaker Portal" },
-  { to: "/creators#diaspora", label: "Diaspora Community" },
+  { to: "/", key: "nav.home" },
+  { to: "/explore", key: "nav.explore" },
+  { to: "/creators", key: "nav.creators" },
+  { to: "/creators#diaspora", key: "nav.diaspora" },
 ];
 
 export function Layout() {
   const { pathname, hash } = useLocation();
   const navigate = useNavigate();
   const { online, updateReady, applyUpdate } = usePWA();
+  const { lang, setLang, t } = useLang();
   const [query, setQuery] = useState("");
   const [scrolled, setScrolled] = useState(false);
 
@@ -69,13 +71,13 @@ export function Layout() {
                     to={item.to}
                     className={`topnav-link${active ? " active" : ""}`}
                   >
-                    {item.label}
+                    {t(item.key)}
                   </Link>
                 );
               }
               return (
                 <NavLink key={item.to} to={item.to} end={item.to === "/"} className="topnav-link">
-                  {item.label}
+                  {t(item.key)}
                 </NavLink>
               );
             })}
@@ -88,18 +90,26 @@ export function Layout() {
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search films, creators, actors..."
-                aria-label="Search EthioFlex"
+                placeholder={t("search.placeholder")}
+                aria-label={t("search.aria")}
               />
             </form>
             <Link to="/submit" className="header-submit">
               <span aria-hidden="true">☁</span>
-              <span>Submit Film</span>
+              <span>{t("nav.submit")}</span>
             </Link>
+            <button
+              type="button"
+              className="lang-toggle"
+              onClick={() => setLang(lang === "en" ? "am" : "en")}
+              aria-label={t("lang.toggle")}
+            >
+              {lang === "en" ? "EN" : "አማ"}
+            </button>
             <Link to="/explore" className="icon-btn mobile-only" aria-label="Search the catalog">
               <SearchIcon size={21} />
             </Link>
-            <Link to="/list" className="profile" aria-label="My List">
+            <Link to="/list" className="profile" aria-label={t("nav.myList")}>
               <span className="profile-avatar" aria-hidden="true">
                 E
               </span>
@@ -112,16 +122,16 @@ export function Layout() {
       {!online ? (
         <div className="status-banner" role="status">
           <OfflineIcon size={17} />
-          <span>You are offline. Saved pages still work — playback needs a connection.</span>
+          <span>{t("footer.offline")}</span>
         </div>
       ) : null}
 
       {updateReady ? (
         <div className="status-banner is-update" role="status">
-          <span>A new version of EthioFlex is ready.</span>
-          <button type="button" onClick={applyUpdate}>
-            Refresh
-          </button>
+                      <span>{t("footer.update")}</span>
+            <button type="button" onClick={applyUpdate}>
+              {t("footer.refresh")}
+            </button>
         </div>
       ) : null}
 
@@ -140,30 +150,30 @@ export function Layout() {
               EthioFlex brings free Amharic cinema from Ethiopian publishers into one catalog — discover here
               and watch at the source.
             </p>
-            <p className="footer-tagline">One destination. Multiple sources. Unlimited discovery.</p>
-            <span className="free-pill">Free · Source-linked</span>
+            <p className="footer-tagline">{t("footer.tagline")}</p>
+            <span className="free-pill">{t("footer.free")}</span>
           </div>
           <div className="footer-col">
-            <h3>Explore</h3>
-            <Link to="/browse">Browse discovery</Link>
-            <Link to="/explore">Search catalogue</Link>
-            <Link to="/explore?languages=Amharic">Amharic films</Link>
-            <Link to="/explore?languages=Amharic&sort=views">Top 10 today</Link>
+            <h3>{t("footer.explore")}</h3>
+            <Link to="/browse">{t("footer.browse")}</Link>
+            <Link to="/explore">{t("footer.search")}</Link>
+            <Link to="/explore?languages=Amharic">{t("footer.amharic")}</Link>
+            <Link to="/explore?languages=Amharic&sort=views">{t("footer.top10")}</Link>
           </div>
           <div className="footer-col">
-            <h3>Creators &amp; Ads</h3>
-            <Link to="/creators">Filmmaker portal</Link>
-            <Link to="/submit">Submit a film</Link>
-            <Link to="/creators#how">Indexing rules</Link>
-            <Link to="/creators#diaspora">Diaspora community</Link>
-            <Link to="/about#source-policy">Source &amp; usage policy</Link>
+            <h3>{t("footer.creators")}</h3>
+            <Link to="/creators">{t("footer.filmmakers")}</Link>
+            <Link to="/submit">{t("footer.submit")}</Link>
+            <Link to="/creators#how">{t("footer.indexing")}</Link>
+            <Link to="/creators#diaspora">{t("footer.diaspora")}</Link>
+            <Link to="/about#source-policy">{t("footer.sourcePolicy")}</Link>
           </div>
           <div className="footer-col">
-            <h3>Policy &amp; Trust</h3>
-            <Link to="/about">About EthioFlex</Link>
-            <Link to="/about#how">How it works</Link>
-            <Link to="/about#install">Install the app</Link>
-            <Link to="/creators">For filmmakers</Link>
+            <h3>{t("footer.policy")}</h3>
+            <Link to="/about">{t("footer.about")}</Link>
+            <Link to="/about#how">{t("footer.how")}</Link>
+            <Link to="/about#install">{t("footer.install")}</Link>
+            <Link to="/creators">{t("footer.filmmakers")}</Link>
           </div>
         </div>
         <div className="footer-bottom">
