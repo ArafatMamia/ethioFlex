@@ -6,6 +6,7 @@ import {
   GENRES_WITH_CONTENT,
   KINDS,
   LANGUAGES_WITH_CONTENT,
+  SOURCES_WITH_CONTENT,
   TITLES,
   YEAR_RANGE,
   displayName,
@@ -81,6 +82,7 @@ export function Explore() {
   const genres = splitList(params.get("genres"));
   const languages = splitList(params.get("languages"));
   const countries = splitList(params.get("countries"));
+  const sources = splitList(params.get("sources"));
   const yearFrom = Number(params.get("from")) || undefined;
   const yearTo = Number(params.get("to")) || undefined;
   const sort = (params.get("sort") ?? "views") as ExploreSort;
@@ -140,6 +142,7 @@ export function Explore() {
         genres,
         languages,
         countries,
+        sources,
         yearFrom,
         yearTo,
         sort,
@@ -162,7 +165,7 @@ export function Explore() {
 
   useEffect(() => {
     setVisible(PAGE_SIZE);
-  }, [q, categories.join(","), kinds.join(","), genres.join(","), languages.join(","), countries.join(","), yearFrom, yearTo, sort]);
+  }, [q, categories.join(","), kinds.join(","), genres.join(","), languages.join(","), countries.join(","), sources.join(","), yearFrom, yearTo, sort]);
 
   const hasFilters =
     Boolean(q) ||
@@ -171,6 +174,7 @@ export function Explore() {
     genres.length > 0 ||
     languages.length > 0 ||
     countries.length > 0 ||
+    sources.length > 0 ||
     Boolean(yearFrom) ||
     Boolean(yearTo);
 
@@ -180,6 +184,7 @@ export function Explore() {
     genres.length +
     languages.length +
     countries.length +
+    sources.length +
     (yearFrom || yearTo ? 1 : 0);
 
   const reset = () => setParams({}, { replace: true });
@@ -371,6 +376,21 @@ export function Explore() {
                 </div>
               </label>
 
+              <label className="x-facet">
+                <span>Source</span>
+                <div className="x-select">
+                  <select value={sources[0] ?? ""} onChange={(event) => setSingle("sources", event.target.value)}>
+                    <option value="">All sources</option>
+                    {SOURCES_WITH_CONTENT.map((source) => (
+                      <option key={source} value={source}>
+                        {source}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronRightIcon size={16} />
+                </div>
+              </label>
+
               <div className="x-reset-wrap">
                 <button type="button" className="x-reset" onClick={reset} disabled={!hasFilters}>
                   <CloseIcon size={15} />
@@ -450,6 +470,18 @@ export function Explore() {
                   aria-label={`Remove ${country} filter`}
                 >
                   <b>Country:</b> {country}
+                  <CloseIcon size={13} />
+                </button>
+              ))}
+              {sources.map((source) => (
+                <button
+                  key={source}
+                  type="button"
+                  className="x-chip"
+                  onClick={() => setSingle("sources", "")}
+                  aria-label={`Remove ${source} filter`}
+                >
+                  <b>Source:</b> {source}
                   <CloseIcon size={13} />
                 </button>
               ))}

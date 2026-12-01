@@ -60,6 +60,8 @@ export interface Title {
   landscape?: boolean;
   /** Name of the channel or archive the film was collected from. */
   sourceName?: string;
+  /** The platform the film was collected from (e.g. YouTube, Sodere). */
+  sourcePlatform?: string;
   /** When the source published the film, used to order the catalog. */
   publishedAt?: string;
   /** True when `year` is the upload year, because the release year was not stated. */
@@ -563,6 +565,7 @@ const toTitle = (entry: AggregatedEntry): Title => ({
   likes: entry.likes,
   durationSeconds: entry.durationSeconds,
   sourceName: entry.source.name,
+  sourcePlatform: entry.source.platform,
   playback: {
     provider: entry.source.name,
     mode: "embed",
@@ -823,6 +826,7 @@ export interface ExploreFilters {
   genres?: string[];
   languages?: string[];
   countries?: string[];
+  sources?: string[];
   yearFrom?: number;
   yearTo?: number;
   sort?: ExploreSort;
@@ -838,6 +842,7 @@ export function exploreTitles(filters: ExploreFilters): Title[] {
   const genres = filters.genres ?? [];
   const languages = filters.languages ?? [];
   const countries = filters.countries ?? [];
+  const sources = filters.sources ?? [];
 
   const results = TITLES.filter((title) => {
     if (q && !matchesQuery(title, q)) return false;
@@ -846,6 +851,7 @@ export function exploreTitles(filters: ExploreFilters): Title[] {
     if (genres.length > 0 && !title.genres.some((genre) => genres.includes(genre))) return false;
     if (languages.length > 0 && !title.languages.some((language) => languages.includes(language))) return false;
     if (countries.length > 0 && !countries.includes(title.country)) return false;
+    if (sources.length > 0 && !sources.includes(title.sourcePlatform ?? "")) return false;
     if (filters.yearFrom && title.year < filters.yearFrom) return false;
     if (filters.yearTo && title.year > filters.yearTo) return false;
     return true;
@@ -919,3 +925,7 @@ export const LANGUAGES_WITH_CONTENT = ["Amharic"];
 export const GENRES_WITH_CONTENT = Array.from(new Set(TITLES.flatMap((title) => title.genres))).sort(
   (a, b) => a.localeCompare(b)
 );
+
+export const SOURCES_WITH_CONTENT = Array.from(
+  new Set(TITLES.map((title) => title.sourcePlatform).filter((value): value is string => Boolean(value)))
+).sort((a, b) => a.localeCompare(b));

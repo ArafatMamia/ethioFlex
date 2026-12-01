@@ -262,8 +262,8 @@ export function SlidersIcon(props: IconProps) {
 export function LogoMark({ size = 32 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-      <rect width="48" height="48" rx="9" fill="#e50914" />
-      <path d="M19 14.6 35 24 19 33.4Z" fill="#fff" />
+      <polygon points="24,4 44,14 44,34 24,44 4,34 4,14" fill="#e50914" />
+      <path d="M20 15 33 24 20 33Z" fill="#fff" />
     </svg>
   );
 }
