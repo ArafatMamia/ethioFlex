@@ -8,6 +8,7 @@ import "./styles.css";
 import "./styles-title.css";
 import "./styles-explore.css";
 import "./styles-creators.css";
+import "./styles-submit.css";
 import "./styles-party.css";
 
 const container = document.getElementById("root");

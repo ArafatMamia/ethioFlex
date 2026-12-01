@@ -234,11 +234,13 @@ export function About() {
 
           <h3>Where the film comes from</h3>
           <p>
-            Each record begins on the publisher&apos;s own public video page. The current catalog is built from
-            official Ethiopian publisher channels on YouTube. We do not collect from Telegram groups,
-            re-upload channels, mirror sites or paid streaming services. A listing is accepted only when the
-            upload is on a channel representing the filmmaker, production company, distributor or an authorized
-            archive, and it meets all of these rules:
+            Each record begins on the publisher&apos;s own public page. The catalog is built from two kinds of
+            source: official Ethiopian publisher channels on YouTube, and Sodere&apos;s free full-movie
+            collection, a licensed Ethiopian streaming service that publishes these films free to watch in its
+            own player. We do not collect from Telegram groups, re-upload channels, mirror sites or paid
+            streaming services. A YouTube listing is accepted only when the upload is on a channel
+            representing the filmmaker, production company, distributor or an authorized archive, and it meets
+            all of these rules:
           </p>
           <ul className="check-list">
             <li>100,000 views or more on the publisher&apos;s channel</li>
@@ -254,6 +256,10 @@ export function About() {
             <li>Title, Amharic title, description, year, runtime, cast and director as published</li>
             <li>Publisher channel, original page URL, embed URL, view and like counts, and embedding permission</li>
             <li>The rights wording shown on the listing; EthioFlex does not claim ownership of the film</li>
+            <li>
+              From Sodere: only the title, Amharic title, running time and 16:9 still. Its listings carry no
+              plot, cast, rating or release year, so those stay empty and the year reads “Year not stated”
+            </li>
           </ul>
 
           <h3>How the source is used</h3>

@@ -92,7 +92,7 @@ export function Layout() {
                 aria-label="Search EthioFlex"
               />
             </form>
-            <Link to="/creators" className="header-submit">
+            <Link to="/submit" className="header-submit">
               <span aria-hidden="true">☁</span>
               <span>Submit Film</span>
             </Link>
@@ -153,6 +153,7 @@ export function Layout() {
           <div className="footer-col">
             <h3>Creators &amp; Ads</h3>
             <Link to="/creators">Filmmaker portal</Link>
+            <Link to="/submit">Submit a film</Link>
             <Link to="/creators#how">Indexing rules</Link>
             <Link to="/creators#diaspora">Diaspora community</Link>
             <Link to="/about#source-policy">Source &amp; usage policy</Link>

@@ -61,6 +61,8 @@ export function Home() {
 
   const drama = amharic.filter((title) => title.genres.includes("Drama"));
   const music = amharic.filter((title) => title.genres.includes("Music"));
+  // Full features from Sodere's free collection; kept in the order the publisher lists them.
+  const freeFull = amharic.filter((title) => title.sourceName === "Sodere");
 
   const shelves = [
     {
@@ -94,6 +96,14 @@ export function Home() {
       href: "/explore?languages=Amharic&genres=Music",
       titles: byViews(music).slice(0, 5),
       total: music.length,
+    },
+    {
+      id: "free-full",
+      title: "Full films, no account needed",
+      ranked: false,
+      href: "/explore?languages=Amharic&sort=newest",
+      titles: freeFull.slice(0, 5),
+      total: freeFull.length,
     },
   ];
 

@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "aggregate": "node scripts/aggregate.mjs",
+    "fetch:sodere": "node scripts/fetch-sodere.mjs",
     "icons": "node scripts/gen-icons.mjs"
   },
   "dependencies": {

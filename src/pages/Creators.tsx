@@ -7,6 +7,7 @@ import {
   DownloadIcon,
   GlobeIcon,
   PlayIcon,
+  PlusIcon,
   SparkIcon,
 } from "../components/Icons";
 
@@ -72,7 +73,7 @@ const FAQS = [
   {
     question: "Can I submit a film through this page?",
     answer:
-      "This build does not include an upload or submission inbox. The catalog currently grows from complete films that are already free on official publisher channels, with the listing details recorded from that public page.",
+      "Yes. Use the Submit Film page to send your title, language and public source link. Submissions are saved locally on your device and can be copied to share. The catalog still grows from films that are already free on official publisher channels, with the listing details recorded from that public page.",
   },
   {
     question: "Does the catalog work outside Ethiopia?",
@@ -119,7 +120,11 @@ export function Creators() {
             </p>
 
             <div className="c-actions">
-              <a className="c-btn c-btn-primary" href="#how">
+              <Link className="c-btn c-btn-primary" to="/submit">
+                <PlusIcon size={19} />
+                Submit a film
+              </Link>
+              <a className="c-btn" href="#how">
                 <SparkIcon size={19} />
                 See how listing works
               </a>

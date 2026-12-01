@@ -9,6 +9,7 @@ import { Watch } from "./pages/Watch";
 import { MyList } from "./pages/MyList";
 import { About } from "./pages/About";
 import { Creators } from "./pages/Creators";
+import { SubmitFilm } from "./pages/SubmitFilm";
 import { NotFound } from "./pages/NotFound";
 
 export default function App() {
@@ -24,6 +25,7 @@ export default function App() {
         <Route path="list" element={<MyList />} />
         <Route path="about" element={<About />} />
         <Route path="creators" element={<Creators />} />
+        <Route path="submit" element={<SubmitFilm />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
