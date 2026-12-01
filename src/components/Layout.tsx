@@ -26,8 +26,14 @@ export function Layout() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
+    if (hash) {
+      const timer = window.setTimeout(() => {
+        document.querySelector(hash)?.scrollIntoView({ behavior: "instant" as ScrollBehavior });
+      }, 60);
+      return () => window.clearTimeout(timer);
+    }
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-  }, [pathname]);
+  }, [pathname, hash]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -48,7 +54,7 @@ export function Layout() {
         <div className="topbar-inner">
           <Link to="/" className="brand" aria-label="EthioFlex home">
             <LogoMark size={30} />
-            <span className="brand-word">Ethioflix</span>
+            <span className="brand-word">EthioFlex</span>
           </Link>
 
           <nav className="topnav" aria-label="Primary">
@@ -128,7 +134,7 @@ export function Layout() {
           <div className="footer-brand">
             <Link to="/" className="brand">
               <LogoMark size={26} />
-              <span className="brand-word">Ethioflix</span>
+              <span className="brand-word">EthioFlex</span>
             </Link>
             <p>
               EthioFlex brings free Amharic cinema from Ethiopian publishers into one catalog — discover here
@@ -149,7 +155,7 @@ export function Layout() {
             <Link to="/creators">Filmmaker portal</Link>
             <Link to="/creators#how">Indexing rules</Link>
             <Link to="/creators#diaspora">Diaspora community</Link>
-            <Link to="/about#how">Source policy</Link>
+            <Link to="/about#source-policy">Source &amp; usage policy</Link>
           </div>
           <div className="footer-col">
             <h3>Policy &amp; Trust</h3>

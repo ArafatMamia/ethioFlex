@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { displayName, getTitle, similarTitles, viewsLabel, yearLabel } from "../data/catalog";
+import { DownloadButton } from "../components/DownloadButton";
+import { WatchRoom } from "../components/WatchRoom";
 import { VideoPlayer } from "../components/VideoPlayer";
 import { YouTubeEmbed } from "../components/YouTubeEmbed";
 import { useList } from "../lib/list";
@@ -8,7 +10,6 @@ import { usePageTitle } from "../lib/usePageTitle";
 import {
   CheckIcon,
   ChevronLeftIcon,
-  DownloadIcon,
   ExternalIcon,
   GlobeIcon,
   InfoIcon,
@@ -16,7 +17,6 @@ import {
   PlusIcon,
   SparkIcon,
 } from "../components/Icons";
-import { WatchPartyModal } from "../components/WatchPartyModal";
 
 type Tab = "next" | "source";
 
@@ -74,24 +74,24 @@ export function Watch() {
         </nav>
       </div>
 
-      <section className="tstage twatch-stage" aria-labelledby="watch-title">
+      <section
+        className={`tstage twatch-stage${partyOpen ? " is-chatting" : ""}`}
+        aria-labelledby="watch-title"
+      >
         <div className="tstage-main">
           <div className="twatch-badges">
             <span className="tbadge tbadge-red">
               <PlayIcon size={13} />
               Free stream
             </span>
-            <span className="tbadge">
-              {title.sourceName && title.sourceName !== title.playback.provider
-                ? `${title.sourceName} · ${title.playback.provider}`
-                : title.playback.provider}
-            </span>
+            <span className="tbadge">Official Ethiopian upload</span>
             <span className="tbadge tbadge-green-dot">
               <span className="tdot" aria-hidden="true" />
               {title.rights ?? "Source-linked"}
             </span>
           </div>
 
+          <WatchRoom title={title} open={partyOpen} onClose={() => setPartyOpen(false)}>
           <div className="twatch-player">
             {embeddingAllowed ? (
               <>
@@ -118,7 +118,7 @@ export function Watch() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Player not loading? Open on {title.playback.provider}
+                    Player not loading? Open the publisher's page
                   </a>
                 ) : null}
               </>
@@ -127,13 +127,13 @@ export function Watch() {
                 <img src={title.poster} alt="" />
                 <div className="tembed-blocked-copy">
                   <p>
-                    This publisher does not allow embedding, so {displayName(title)} plays at its original
-                    source.
+                    This publisher does not allow embedding, so {displayName(title)} plays at the original
+                    publisher.
                   </p>
                   {title.capabilities.externalPlayback ? (
                     <a className="tbtn tbtn-primary" href={externalUrl} target="_blank" rel="noreferrer">
                       <ExternalIcon size={18} />
-                      Open on {title.playback.provider}
+                      Open publisher page
                     </a>
                   ) : null}
                 </div>
@@ -147,6 +147,7 @@ export function Watch() {
               />
             )}
           </div>
+          </WatchRoom>
 
           <div className="tstrip">
             <span className="tstrip-icon">
@@ -154,8 +155,8 @@ export function Watch() {
             </span>
             <div className="tstrip-copy">
               <p>
-                <strong>100% free. No account required to watch.</strong> Streaming directly from{" "}
-                {title.playback.provider}.
+                <strong>100% free. No account required to watch.</strong> Streaming from the publisher's own
+                player.
               </p>
               <p>
                 {views ? `${views} views on the publisher's channel. ` : ""}
@@ -194,6 +195,7 @@ export function Watch() {
               {saved ? <CheckIcon size={20} /> : <PlusIcon size={20} />}
               {saved ? "In My List" : "Add to My List"}
             </button>
+            <DownloadButton title={title} />
             <div className="tactions-row">
               <Link to={`/title/${title.id}`} className="tbtn">
                 <InfoIcon size={18} />
@@ -202,39 +204,34 @@ export function Watch() {
               {title.capabilities.externalPlayback ? (
                 <a className="tbtn" href={externalUrl} target="_blank" rel="noreferrer">
                   <ExternalIcon size={17} />
-                  Open source
+                  Publisher page
                 </a>
               ) : null}
             </div>
-            <button type="button" className="tbtn tbtn-party" onClick={() => setPartyOpen(true)}>
+            <button
+              type="button"
+              className={`tbtn tbtn-party${partyOpen ? " is-open" : ""}`}
+              aria-pressed={partyOpen}
+              onClick={() => setPartyOpen((current) => !current)}
+            >
               <GlobeIcon size={18} />
-              Watch party &amp; diaspora chat
+              {partyOpen ? "Close diaspora chat" : "Watch party & diaspora chat"}
               <span className="tbtn-party-dot" aria-hidden="true" />
             </button>
-            {title.capabilities.download && title.downloadUrl ? (
-              <a className="tbtn tbtn-quiet" href={title.downloadUrl} target="_blank" rel="noreferrer">
-                <DownloadIcon size={17} />
-                Download from source
-              </a>
-            ) : null}
           </div>
 
           <dl className="tfact-list">
-            <div>
-              <dt>Publisher</dt>
-              <dd>{title.sourceName ?? title.playback.provider}</dd>
-            </div>
-            <div>
-              <dt>Platform</dt>
-              <dd>{title.playback.provider}</dd>
-            </div>
             <div>
               <dt>Rights</dt>
               <dd>{title.rights ?? "Source-linked"}</dd>
             </div>
             <div>
               <dt>Downloads</dt>
-              <dd>{title.capabilities.download ? "Offered by the source" : "Not offered for this copy"}</dd>
+              <dd>
+                {title.capabilities.download && title.downloadUrl
+                  ? "Offered by the publisher — saved straight to your device"
+                  : "Not offered by this publisher"}
+              </dd>
             </div>
           </dl>
         </aside>
@@ -301,8 +298,8 @@ export function Watch() {
               </div>
             </dl>
             <p className="tnote">
-              Playback is handled by {title.playback.provider}. If the stream is removed by its publisher, use
-              the source page to check availability.
+              Playback is handled by the original publisher. If the stream is removed, use the publisher page
+              to check availability.
             </p>
           </aside>
         </div>
@@ -326,7 +323,7 @@ export function Watch() {
             className={`ttab${tab === "source" ? " is-active" : ""}`}
             onClick={() => setTab("source")}
           >
-            Source &amp; rights
+            Playback &amp; rights
           </button>
         </div>
 
@@ -338,7 +335,7 @@ export function Watch() {
                   <img src={entry.poster} alt={`${entry.name} key art`} loading="lazy" decoding="async" />
                   <span className="tcard-vignette" aria-hidden="true" />
                   <span className="tbadge tbadge-small">
-                    {entry.rights?.startsWith("Official") ? "Official source" : "Public domain"}
+                    {entry.rights?.startsWith("Official") ? "Official upload" : "Free to watch"}
                   </span>
                   <span className="tcard-play" aria-hidden="true">
                     <PlayIcon size={18} />
@@ -356,14 +353,9 @@ export function Watch() {
         ) : (
           <div className="tsource-grid" role="tabpanel">
             <div className="tsource-cell">
-              <span>Stream provider</span>
-              <strong>{title.playback.provider}</strong>
-              {title.playback.note ? <p>{title.playback.note}</p> : null}
-            </div>
-            <div className="tsource-cell">
-              <span>Publisher</span>
-              <strong>{title.sourceName ?? title.playback.provider}</strong>
-              <p>Original channel or archive this copy was collected from.</p>
+              <span>Playback</span>
+              <strong>At the original publisher</strong>
+              <p>Embedded from the publisher's own player when the publisher allows it.</p>
             </div>
             <div className="tsource-cell">
               <span>Rights recorded</span>
@@ -372,17 +364,16 @@ export function Watch() {
             </div>
             <div className="tsource-cell">
               <span>Original page</span>
-              <strong>{title.playback.provider}</strong>
+              <strong>Publisher's listing</strong>
               <a className="tsource-link" href={externalUrl} target="_blank" rel="noreferrer">
                 <ExternalIcon size={14} />
-                Open source listing
+                Open publisher page
               </a>
             </div>
           </div>
         )}
       </section>
     </div>
-    <WatchPartyModal title={title} open={partyOpen} onClose={() => setPartyOpen(false)} />
     </>
   );
 }

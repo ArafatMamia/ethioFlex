@@ -2,7 +2,7 @@
   "id": "/",
   "name": "EthioFlex — Free Movie Aggregator",
   "short_name": "EthioFlex",
-  "description": "Free Ethiopian, Hollywood, Bollywood and international movies from public platforms, gathered into one catalog. Discover here and watch at the source.",
+  "description": "Free Amharic and Ethiopian films from official publisher channels, gathered into one catalog. Discover here and watch at the source.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",

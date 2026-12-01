@@ -1,4 +1,5 @@
 import aggregated from "./aggregated.json";
+import sodere from "./sodere-free.json";
 
 export type Kind = "Film" | "Series" | "Documentary";
 
@@ -63,6 +64,8 @@ export interface Title {
   publishedAt?: string;
   /** True when `year` is the upload year, because the release year was not stated. */
   yearIsUpload?: boolean;
+  /** True when the publisher never stated a release year, so none is shown. */
+  yearUnstated?: boolean;
   /** True when no usable description was published, so the synopsis is a generated note. */
   synopsisIsGenerated?: boolean;
   /** Who is entitled to publish this copy, as recorded when the record was collected. */
@@ -83,8 +86,10 @@ export const viewsLabel = (views?: number): string | undefined => {
 };
 
 /** Shows a release year, or makes clear that the date is when the source uploaded it. */
-export const yearLabel = (title: Title): string =>
-  title.yearIsUpload ? `Added ${title.year}` : String(title.year);
+export const yearLabel = (title: Title): string => {
+  if (title.yearUnstated || !title.year) return "Year not stated";
+  return title.yearIsUpload ? `Added ${title.year}` : String(title.year);
+};
 
 /** Films sit behind long YouTube titles; keep the name the poster carries. */
 export function displayName(title: Title): string {
@@ -512,6 +517,7 @@ interface AggregatedEntry {
   poster: string;
   publishedAt: string;
   yearIsUpload?: boolean;
+  yearUnstated?: boolean;
   synopsisIsGenerated?: boolean;
   access: string;
   rights: string;
@@ -528,8 +534,8 @@ interface AggregatedCatalog {
   titles: AggregatedEntry[];
 }
 
-/** Real titles collected by `npm run aggregate` from free film sources. */
-const AGGREGATED_TITLES: Title[] = (aggregated as AggregatedCatalog).titles.map((entry) => ({
+/** One collected record → one catalog title. Every source is mapped the same way. */
+const toTitle = (entry: AggregatedEntry): Title => ({
   id: entry.id,
   name: entry.name,
   amharic: entry.amharic,
@@ -550,6 +556,7 @@ const AGGREGATED_TITLES: Title[] = (aggregated as AggregatedCatalog).titles.map(
   landscape: true,
   publishedAt: entry.publishedAt,
   yearIsUpload: entry.yearIsUpload,
+  yearUnstated: entry.yearUnstated,
   synopsisIsGenerated: entry.synopsisIsGenerated,
   rights: entry.rights,
   views: entry.views,
@@ -572,10 +579,16 @@ const AGGREGATED_TITLES: Title[] = (aggregated as AggregatedCatalog).titles.map(
       embedding: true,
     },
   downloadUrl: entry.downloadUrl,
-}));
+});
+
+/** Real titles collected by `npm run aggregate` from free film sources. */
+const AGGREGATED_TITLES: Title[] = (aggregated as AggregatedCatalog).titles.map(toTitle);
+
+/** Sodere's free full-movie collection, collected by `npm run fetch:sodere`. */
+const SODERE_TITLES: Title[] = (sodere as AggregatedCatalog).titles.map(toTitle);
 
 /** EthioFlex is an Amharic-cinema catalog; no Hindi or English titles are exposed. */
-const LIVE_TITLES: Title[] = AGGREGATED_TITLES.filter(isAmharicCinema);
+const LIVE_TITLES: Title[] = [...AGGREGATED_TITLES, ...SODERE_TITLES].filter(isAmharicCinema);
 
 /** The app is driven by live aggregated data; the demo catalog is an offline fallback. */
 export const TITLES: Title[] = LIVE_TITLES.length > 0 ? LIVE_TITLES : DEMO_TITLES;
@@ -746,6 +759,13 @@ function liveCollections(list: Title[]): Collection[] {
     latest.filter((title) => title.kind === "Documentary"),
     8
   );
+  push(
+    "free-full",
+    "Free full films, no account",
+    "Long Amharic features playing in the publisher's own player",
+    list.filter((title) => title.sourceName === "Sodere"),
+    12
+  );
 
   return collections;
 }
@@ -847,9 +867,11 @@ export function exploreTitles(filters: ExploreFilters): Title[] {
   }
 }
 
+const STATED_YEARS = TITLES.map((title) => title.year).filter((year) => year > 0);
+
 export const YEAR_RANGE = {
-  min: Math.min(...TITLES.map((title) => title.year)),
-  max: Math.max(...TITLES.map((title) => title.year)),
+  min: STATED_YEARS.length > 0 ? Math.min(...STATED_YEARS) : 1990,
+  max: STATED_YEARS.length > 0 ? Math.max(...STATED_YEARS) : new Date().getFullYear(),
 };
 
 export interface Filters {

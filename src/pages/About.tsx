@@ -11,8 +11,8 @@ import {
 
 const FEATURES = [
   {
-    title: "Free sources only",
-    body: "EthioFlex collects from free, publicly accessible platforms — today official YouTube movie channels and the Internet Archive, with more free sources added over time — never paid streaming services.",
+    title: "Free films only",
+    body: "EthioFlex only lists full films that their publishers already make free to watch — never paid streaming services or unauthorized re-uploads.",
   },
   {
     title: "One catalog",
@@ -20,7 +20,7 @@ const FEATURES = [
   },
   {
     title: "Smart categories",
-    body: "Explore Ethiopian, Hollywood and Bollywood cinema — then narrow by language, genre, country, release year and popularity.",
+    body: "Explore Amharic and Ethiopian cinema — then narrow by genre, release year and popularity.",
   },
   {
     title: "Search that respects context",
@@ -52,7 +52,7 @@ const STEPS = [
   {
     number: "01",
     title: "Collect",
-    body: "Find full films published free on platforms such as YouTube and the Internet Archive, then record who published them and where they play.",
+    body: "Find full Amharic films that publishers have already made free, then record who published them and where they play.",
   },
   {
     number: "02",
@@ -71,48 +71,6 @@ const STEPS = [
   },
 ];
 
-const SOURCES = [
-  "YouTube channels that publish their own full films and permit embedding",
-  "Internet Archive, limited to films that are public domain by age",
-  "Filmmaker, studio and film-festival channels",
-];
-
-const LISTING_RULES = [
-  "100,000 views or more on YouTube (25,000 downloads on the Internet Archive, which counts downloads rather than views)",
-  "45 minutes or longer, so the record is an actual full film rather than a clip",
-  "Likes checked as an engagement signal, and the video must still be publicly playable",
-  "Embedding enabled by the publisher, so EthioFlex can play it from the source",
-  "A stated language and an official publisher channel with a public, authorized upload",
-];
-
-/** Each platform defines what EthioFlex may offer; no source is treated like another. */
-const SOURCE_CAPABILITIES = [
-  {
-    source: "YouTube channels",
-    streaming: "Streams in EthioFlex when embedding is enabled",
-    download: "Not offered — no download action is shown",
-    external: "Opens at the publisher’s watch page",
-  },
-  {
-    source: "Internet Archive",
-    streaming: "Streams in EthioFlex through the Archive player",
-    download: "Offered — the Archive hosts a downloadable public-domain file",
-    external: "Opens at the Archive item page",
-  },
-  {
-    source: "Telegram",
-    streaming: "Not streamed",
-    download: "Not offered",
-    external: "Not linked as a source — discovery only",
-  },
-];
-
-const DISCOVERY_SOURCES = [
-  "Ethiopian movie sites and directories such as Videobet, ETHMDb, Ethiepic, Feta Cinema and Kana Cinema — used to find titles and channels, not treated as free sources",
-  "Social platforms where publishers post films themselves (Facebook Watch, TikTok, Vimeo, Dailymotion, Telegram) — listed only once an official publisher upload is confirmed",
-  "Telegram film channels — checked, but the large Ethiopian movie channels there distribute copies they do not own, so they are not indexed",
-];
-
 const AUDIENCE = [
   "Viewers looking for free movies",
   "Ethiopian and diaspora audiences",
@@ -125,7 +83,7 @@ const ROADMAP = [
   {
     phase: "Phase 1",
     title: "Collect",
-    body: "Build the first catalog from free Ethiopian, Hollywood and Bollywood sources, with full language and genre tags.",
+    body: "Build the first catalog from free Ethiopian and Amharic sources, with full language and genre tags.",
   },
   {
     phase: "Phase 2",
@@ -135,7 +93,7 @@ const ROADMAP = [
   {
     phase: "Phase 3",
     title: "Reach",
-    body: "Expand language coverage and make EthioFlex the default starting point for free movies worldwide.",
+    body: "Deepen Ethiopian cinema coverage and make EthioFlex the default starting point for Amharic films.",
   },
 ];
 
@@ -145,7 +103,7 @@ const BRAND = [
   ["Platform", "Progressive Web App"],
   ["Business model", "Free, ad-supported, source-linked"],
   ["Primary market", "Ethiopia and the diaspora"],
-  ["Catalog scope", "Ethiopian, Hollywood, Bollywood"],
+  ["Catalog scope", "Amharic and Ethiopian cinema"],
   ["Core value", "Every free movie, one search away"],
 ];
 
@@ -163,9 +121,9 @@ export function About() {
         <h1>Your world of free movies.</h1>
         <p className="about-tagline">Discover. Explore. Watch.</p>
         <p className="about-lede">
-          EthioFlex is a free movie aggregation and discovery platform. It brings films from multiple free
-          online sources — YouTube, free movie apps, public video sites and online film archives — into one
-          convenient destination. One destination. Multiple sources. Unlimited discovery.
+          EthioFlex is a free movie discovery platform for Amharic cinema. It brings full films from official
+          Ethiopian publisher channels into one convenient destination. One destination. Multiple sources.
+          Unlimited discovery.
         </p>
         <div className="about-actions">
           <Link to="/browse" className="btn-primary">
@@ -204,7 +162,7 @@ export function About() {
         <div className="about-two-col">
           <div className="prose">
             <p>
-              Free movies are everywhere — YouTube channels, public archives, filmmaker pages — but they are
+              Free Amharic films are scattered across publisher channels and filmmaker pages, which makes them
               hard to find and harder to compare. EthioFlex gathers the listings, not the files, and puts them
               behind one clear, modern catalog.
             </p>
@@ -219,8 +177,8 @@ export function About() {
               <GlobeIcon size={22} />
               <h3>Vision</h3>
               <p>
-                Make free cinema as easy to browse as paid streaming — Ethiopian, Hollywood and Bollywood
-                films, all in one catalog.
+                Make free Amharic cinema as easy to browse as paid streaming — every Ethiopian film in one
+                catalog.
               </p>
             </article>
             <article className="about-card">
@@ -267,41 +225,60 @@ export function About() {
             </article>
           ))}
         </div>
-        <div className="sources-block">
-          <h3>Where the catalog comes from</h3>
-          <ul className="check-list">
-            {SOURCES.map((source) => (
-              <li key={source}>{source}</li>
-            ))}
-          </ul>
-          <h3>What we require before listing a film</h3>
-          <ul className="check-list">
-            {LISTING_RULES.map((rule) => (
-              <li key={rule}>{rule}</li>
-            ))}
-          </ul>
-          <h3>What each source is allowed to do</h3>
-          <p className="section-note">
-            Sources differ, so EthioFlex records their capabilities instead of assuming they all behave alike:
-            streaming, download, external playback and embedding are granted per source, and a download button
-            appears only where the platform itself offers the file.
+        <div className="sources-block" id="source-policy">
+          <h3>Source &amp; usage policy</h3>
+          <p>
+            EthioFlex is a discovery catalog, not a video host. Every title is a record of a full film that its
+            publisher has already made free to watch. Nothing is downloaded, mirrored or re-uploaded.
           </p>
-          <dl className="brand-table">
-            {SOURCE_CAPABILITIES.map((entry) => (
-              <div key={entry.source}>
-                <dt>{entry.source}</dt>
-                <dd>
-                  {entry.streaming} · {entry.download} · {entry.external}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <h3>Directories we watch, not sources we stream</h3>
-          <ul className="check-list is-muted">
-            {DISCOVERY_SOURCES.map((source) => (
-              <li key={source}>{source}</li>
-            ))}
+
+          <h3>Where the film comes from</h3>
+          <p>
+            Each record begins on the publisher&apos;s own public video page. The current catalog is built from
+            official Ethiopian publisher channels on YouTube. We do not collect from Telegram groups,
+            re-upload channels, mirror sites or paid streaming services. A listing is accepted only when the
+            upload is on a channel representing the filmmaker, production company, distributor or an authorized
+            archive, and it meets all of these rules:
+          </p>
+          <ul className="check-list">
+            <li>100,000 views or more on the publisher&apos;s channel</li>
+            <li>45 minutes or longer, so the record is an actual full film rather than a clip</li>
+            <li>Likes checked as an engagement signal, and the video still publicly playable</li>
+            <li>Embedding enabled by the publisher, whenever the film is played inside EthioFlex</li>
+            <li>A stated Amharic language and an authorized upload on a public publisher channel</li>
           </ul>
+
+          <h3>What we take from the source page</h3>
+          <ul className="check-list">
+            <li>The publisher&apos;s 16:9 thumbnail, used as the card and title artwork</li>
+            <li>Title, Amharic title, description, year, runtime, cast and director as published</li>
+            <li>Publisher channel, original page URL, embed URL, view and like counts, and embedding permission</li>
+            <li>The rights wording shown on the listing; EthioFlex does not claim ownership of the film</li>
+          </ul>
+
+          <h3>How the source is used</h3>
+          <ul className="check-list">
+            <li>Artwork and text identify the film in the catalog — they are not presented as new artwork</li>
+            <li>Real view and like counts order the Most viewed and Trending collections; no figures are invented</li>
+            <li>The publisher page is linked from every title so the original upload can always be checked</li>
+            <li>When embedding is allowed, the publisher&apos;s own player is embedded; otherwise play opens the publisher page</li>
+            <li>The channel name and URL stay in the record for verification and attribution, but are not displayed as brand labels in the catalog</li>
+          </ul>
+
+          <h3>What EthioFlex never does</h3>
+          <ul className="check-list is-muted">
+            <li>Host, download, mirror or re-upload the video file</li>
+            <li>Strip the publisher&apos;s ads, or bypass a paywall, login or geo-restriction</li>
+            <li>Embed a film when the publisher has disabled embedding</li>
+            <li>Present a re-upload as the rights holder&apos;s copy</li>
+          </ul>
+
+          <h3>Player branding</h3>
+          <p>
+            Films play through the publisher platform&apos;s own embedded player. Its logo, controls and
+            advertising belong to that platform and cannot be removed or covered by EthioFlex; hiding them
+            would break the platform&apos;s terms. EthioFlex adds no branding on top of the player.
+          </p>
         </div>
       </section>
 
@@ -358,9 +335,9 @@ export function About() {
             <span className="eyebrow">For filmmakers &amp; channels</span>
             <h2>Your video stays yours. We send viewers to it.</h2>
             <p>
-              If you publish full films or series free on YouTube, Vimeo or your own site, EthioFlex can list
-              the title with its poster, synopsis, language and source link. We do not re-upload, mirror or
-              strip the source platform&apos;s advertising.
+              If you publish full films or series free on your own channel or website, EthioFlex can list the
+              title with its artwork, synopsis, language and a link to your original page. We do not re-upload,
+              mirror or strip the publisher&apos;s advertising.
             </p>
           </div>
           <div className="creator-actions">

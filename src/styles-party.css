@@ -608,3 +608,216 @@
     display: none;
   }
 }
+
+/* ------------------------------------------------------------ docked room */
+
+.tbtn-party.is-open {
+  background: rgba(229, 9, 20, 0.24);
+  border-color: var(--red);
+}
+
+/* Chat rendered beside the running player instead of over it. */
+.wp-dock {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #141414;
+}
+
+.wp-dock .wp-dialog {
+  width: 100%;
+  max-height: none;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.wp-dock .wp-head,
+.wp-dock .wp-left {
+  display: none;
+}
+
+.wp-dock .wp-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ------------------------------------------------------------ split boxes */
+
+.watchroom {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.watchroom.is-chat-first {
+  flex-direction: row-reverse;
+}
+
+.watchroom.is-stacked {
+  flex-direction: column;
+  gap: 10px;
+}
+
+.watchroom.is-stacked.is-chat-first {
+  flex-direction: column-reverse;
+}
+
+.watchroom-main {
+  flex: 0 0 var(--watchroom-split, 58%);
+  min-width: 280px;
+  min-height: 0;
+}
+
+.watchroom.is-stacked .watchroom-main {
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.watchroom-grip {
+  flex: 0 0 14px;
+  display: grid;
+  place-items: center;
+  cursor: col-resize;
+  touch-action: none;
+  border-radius: 4px;
+}
+
+.watchroom-grip span {
+  display: block;
+  width: 2px;
+  height: 44px;
+  border-radius: 2px;
+  background: #3a3a3a;
+  transition: background 0.15s, height 0.15s;
+}
+
+.watchroom-grip:hover span,
+.watchroom-grip:focus-visible span,
+.watchroom.is-dragging .watchroom-grip span {
+  height: 72px;
+  background: var(--red);
+}
+
+.watchroom-grip:focus-visible {
+  outline: none;
+}
+
+.watchroom.is-dragging {
+  user-select: none;
+  cursor: col-resize;
+}
+
+.watchroom.is-dragging .watchroom-main,
+.watchroom.is-dragging .watchroom-chat {
+  pointer-events: none;
+}
+
+.watchroom-chat {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 230px;
+  min-height: 0;
+}
+
+.watchroom.is-stacked .watchroom-chat {
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  height: 430px;
+}
+
+.watchroom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 0 2px 6px;
+}
+
+.watchroom-bar-label {
+  color: var(--faint, #8c8c8c);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.watchroom-tools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.watchroom-tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid #333;
+  background: #1d1d1d;
+  color: #b3b3b3;
+  font-family: inherit;
+  font-size: 0.66rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.watchroom-tools button:hover {
+  background: #2b2b2b;
+  border-color: #4a4a4a;
+  color: #fff;
+}
+
+.watchroom-close {
+  padding: 4px 6px;
+}
+
+@media (max-width: 900px) {
+  .watchroom,
+  .watchroom.is-chat-first,
+  .watchroom.is-stacked,
+  .watchroom.is-stacked.is-chat-first {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .watchroom-main {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .watchroom-grip {
+    display: none;
+  }
+
+  .watchroom-chat,
+  .watchroom.is-stacked .watchroom-chat {
+    /* Column direction: flex-basis sets the height, not `height`. */
+    flex: 0 0 410px;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .watchroom-tools button:first-child {
+    display: none;
+  }
+}
+
+/* Keep the docked chat close to the player's height on first open. */
+.wp-dock .wp-empty {
+  min-height: 120px;
+}

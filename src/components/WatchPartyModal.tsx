@@ -16,6 +16,8 @@ interface Props {
   title: Title;
   open: boolean;
   onClose: () => void;
+  /** `dock` renders the chat alone, beside the running player, with no overlay. */
+  variant?: "modal" | "dock";
 }
 
 interface ChatMessage {
@@ -48,7 +50,8 @@ const guestName = () => {
 const clock = (value: number) =>
   new Date(value).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
-export function WatchPartyModal({ title, open, onClose }: Props) {
+export function WatchPartyModal({ title, open, onClose, variant = "modal" }: Props) {
+  const dock = variant === "dock";
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [peers, setPeers] = useState<Record<string, Presence>>({});
   const [draft, setDraft] = useState("");
@@ -71,7 +74,8 @@ export function WatchPartyModal({ title, open, onClose }: Props) {
   const whatsapp = `https://wa.me/?text=${encodeURIComponent(`${shareText} — ${filmUrl}`)}`;
 
   useEffect(() => {
-    if (!open) return;
+    // Docked, the page stays usable: no focus trap, no scroll lock, no Escape handler.
+    if (!open || dock) return;
     closeRef.current?.focus();
 
     const onKey = (event: KeyboardEvent) => {
@@ -85,7 +89,7 @@ export function WatchPartyModal({ title, open, onClose }: Props) {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = previous;
     };
-  }, [open, onClose]);
+  }, [open, onClose, dock]);
 
   useEffect(() => {
     if (!open) return;
@@ -205,15 +209,13 @@ export function WatchPartyModal({ title, open, onClose }: Props) {
 
   if (!open) return null;
 
-  return createPortal(
+  const shell = (
     <div
-      className="wp-overlay"
-      role="presentation"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
+      className="wp-dialog"
+      role="dialog"
+      aria-modal={dock ? undefined : true}
+      aria-labelledby="wp-title"
     >
-      <div className="wp-dialog" role="dialog" aria-modal="true" aria-labelledby="wp-title">
         <header className="wp-head">
           <div className="wp-head-main">
             <span className="wp-head-icon">
@@ -250,10 +252,10 @@ export function WatchPartyModal({ title, open, onClose }: Props) {
                 <>
                   <img src={title.poster} alt="" />
                   <div className="wp-player-fallback">
-                    <p>This copy plays on {title.playback.provider}; open it to watch together.</p>
+                    <p>This copy plays at the original publisher; open it to watch together.</p>
                     <a className="wp-btn wp-btn-primary" href={externalUrl} target="_blank" rel="noreferrer">
                       <PlayIcon size={16} />
-                      Open on {title.playback.provider}
+                      Open original page
                     </a>
                   </div>
                 </>
@@ -289,7 +291,7 @@ export function WatchPartyModal({ title, open, onClose }: Props) {
                   <ExternalIcon size={13} />
                 </a>
                 <a href={externalUrl} target="_blank" rel="noreferrer">
-                  Source page
+                  Publisher page
                   <ExternalIcon size={13} />
                 </a>
               </div>
@@ -372,7 +374,22 @@ export function WatchPartyModal({ title, open, onClose }: Props) {
             </form>
           </div>
         </div>
-      </div>
+    </div>
+  );
+
+  if (dock) {
+    return <div className="wp-dock">{shell}</div>;
+  }
+
+  return createPortal(
+    <div
+      className="wp-overlay"
+      role="presentation"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      {shell}
     </div>,
     document.body
   );

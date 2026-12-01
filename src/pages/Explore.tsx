@@ -507,7 +507,7 @@ export function Explore() {
             <section className={`x-grid is-${view}`} aria-live="polite">
               {shown.map((title) => {
                 const saved = isSaved(title.id);
-                const badge = title.rights?.startsWith("Official") ? "Official source" : "Free at source";
+                const badge = title.rights?.startsWith("Official") ? "Official upload" : "Free to watch";
                 const views = viewsLabel(title.views);
                 return (
                   <article className="x-card" key={title.id}>

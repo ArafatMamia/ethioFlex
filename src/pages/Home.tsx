@@ -150,7 +150,7 @@ export function Home() {
               <span>
                 {hero.subtitles.length > 0
                   ? `${hero.subtitles.join(", ")} subtitles`
-                  : `Streaming from ${hero.sourceName ?? "the original publisher"}`}
+                  : "Streaming from the original publisher"}
               </span>
             </div>
 

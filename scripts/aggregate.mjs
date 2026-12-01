@@ -615,7 +615,7 @@ function synopsis(description, name, source) {
   const repeatsTitle = text.toLowerCase().startsWith(name.toLowerCase().slice(0, 24));
   if (text.length < 40 || repeatsTitle) {
     return {
-      text: `${name} — a free full-length film shared by ${source.name} on ${source.platform}. EthioFlex links to it; playback happens on the source platform.`,
+      text: `${name} — a free full-length Amharic film published by its original Ethiopian channel.`,
       generated: true,
     };
   }

@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { displayName, getTitle, similarTitles, viewsLabel, yearLabel } from "../data/catalog";
+import { DownloadButton } from "../components/DownloadButton";
 import { useList } from "../lib/list";
 import { usePageTitle } from "../lib/usePageTitle";
 import {
   CheckIcon,
   ChevronLeftIcon,
-  DownloadIcon,
   ExternalIcon,
   GlobeIcon,
   PlayIcon,
@@ -51,8 +51,8 @@ export function TitleDetail() {
   const availability = playable
     ? "Plays on EthioFlex"
     : title.capabilities.externalPlayback
-      ? "Opens at the source"
-      : "Source-linked only";
+      ? "Opens at publisher"
+      : "Publisher-linked only";
 
   const watchAction = playable ? (
     <Link to={`/watch/${title.id}`} className="tbtn tbtn-primary">
@@ -104,11 +104,7 @@ export function TitleDetail() {
                 <SparkIcon size={14} />
                 Free to watch
               </span>
-              <span className="tbadge">
-                {title.sourceName && title.sourceName !== title.playback.provider
-                  ? `${title.sourceName} · ${title.playback.provider}`
-                  : title.playback.provider}
-              </span>
+              <span className="tbadge">Official Ethiopian upload</span>
             </div>
 
             {playable ? (
@@ -146,8 +142,8 @@ export function TitleDetail() {
             </span>
             <div className="tstrip-copy">
               <p>
-                <strong>No subscription, no rental.</strong> This copy is published by{" "}
-                {title.sourceName ?? title.playback.provider} and plays from {title.playback.provider}.
+                <strong>No subscription, no rental.</strong> This copy is published by its original Ethiopian
+                rights holder and plays from the publisher's own page.
               </p>
               <p>
                 {title.rights ?? "Linked to its original source"}.
@@ -183,6 +179,7 @@ export function TitleDetail() {
 
           <div className="tactions">
             {watchAction}
+            <DownloadButton title={title} />
             <div className="tactions-row">
               <button type="button" className="tbtn" onClick={() => toggle(title.id)}>
                 {saved ? <CheckIcon size={18} /> : <PlusIcon size={18} />}
@@ -191,7 +188,7 @@ export function TitleDetail() {
               {title.capabilities.externalPlayback ? (
                 <a className="tbtn" href={externalUrl} target="_blank" rel="noreferrer">
                   <ExternalIcon size={17} />
-                  Source page
+                  Publisher page
                 </a>
               ) : null}
             </div>
@@ -200,19 +197,9 @@ export function TitleDetail() {
               Watch party &amp; diaspora chat
               <span className="tbtn-party-dot" aria-hidden="true" />
             </button>
-            {title.capabilities.download && title.downloadUrl ? (
-              <a className="tbtn tbtn-quiet" href={title.downloadUrl} target="_blank" rel="noreferrer">
-                <DownloadIcon size={17} />
-                Download from source
-              </a>
-            ) : null}
           </div>
 
           <dl className="tfact-list">
-            <div>
-              <dt>Plays from</dt>
-              <dd>{title.playback.provider}</dd>
-            </div>
             <div>
               <dt>Availability</dt>
               <dd>{availability}</dd>
@@ -277,7 +264,7 @@ export function TitleDetail() {
           <aside className="tpanel tpanel-flat">
             <div className="tsection-head">
               <PlayIcon size={18} />
-              <h2>Distribution &amp; source</h2>
+              <h2>Distribution &amp; rights</h2>
             </div>
             <dl className="tmatrix">
               <div>
@@ -303,10 +290,6 @@ export function TitleDetail() {
               <div>
                 <dt>Subtitles</dt>
                 <dd>{title.subtitles.length > 0 ? title.subtitles.join(", ") : "Not listed by source"}</dd>
-              </div>
-              <div>
-                <dt>Source</dt>
-                <dd>{title.sourceName ?? title.playback.provider}</dd>
               </div>
               <div>
                 <dt>Audience</dt>
@@ -351,7 +334,7 @@ export function TitleDetail() {
                   <img src={entry.poster} alt={`${entry.name} key art`} loading="lazy" decoding="async" />
                   <span className="tcard-vignette" aria-hidden="true" />
                   <span className="tbadge tbadge-small">
-                    {entry.rights?.startsWith("Official") ? "Official source" : "Public domain"}
+                    {entry.rights?.startsWith("Official") ? "Official upload" : "Free to watch"}
                   </span>
                   <span className="tcard-play" aria-hidden="true">
                     <PlayIcon size={18} />
@@ -369,9 +352,9 @@ export function TitleDetail() {
         ) : (
           <div className="tsource-grid" role="tabpanel">
             <div className="tsource-cell">
-              <span>Where it plays</span>
-              <strong>{title.playback.provider}</strong>
-              {title.playback.note ? <p>{title.playback.note}</p> : null}
+              <span>Playback</span>
+              <strong>At the original publisher</strong>
+              <p>EthioFlex plays the publisher's own video and does not host or mirror a copy.</p>
             </div>
             <div className="tsource-cell">
               <span>Rights recorded</span>
@@ -382,17 +365,17 @@ export function TitleDetail() {
               <span>What you can do</span>
               <strong>{availability}</strong>
               <p>
-                {title.capabilities.download
-                  ? "The source also offers its own download."
-                  : "No download is offered or linked for this copy."}
+                {title.capabilities.download && title.downloadUrl
+                  ? "The publisher offers a download, and the button saves the file directly."
+                  : "This publisher offers no download, so EthioFlex does not link one."}
               </p>
             </div>
             <div className="tsource-cell">
               <span>Publisher page</span>
-              <strong>{title.sourceName ?? title.playback.provider}</strong>
+              <strong>Original listing</strong>
               <a className="tsource-link" href={externalUrl} target="_blank" rel="noreferrer">
                 <ExternalIcon size={14} />
-                Open original listing
+                Open publisher page
               </a>
             </div>
           </div>

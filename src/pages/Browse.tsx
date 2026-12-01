@@ -40,11 +40,11 @@ export function Browse() {
           <span className="eyebrow">Discover. Explore. Watch.</span>
           <h1>Your world of free movies.</h1>
           <p className="hub-lede">
-            Full-length Amharic films gathered from official Ethiopian YouTube movie channels, then organized
+            Full-length Amharic films gathered from official Ethiopian publisher channels, then organized
             by genre, language and year. No subscription, no re-uploads.
           </p>
           <p className="hub-source-note">
-            Collected from official Ethiopian YouTube channels · 100k+ views · 45 min+
+            Collected from official Ethiopian publisher channels · 100k+ views · 45 min+
           </p>
           <div className="hub-actions">
             <Link to="/explore" className="btn-primary">

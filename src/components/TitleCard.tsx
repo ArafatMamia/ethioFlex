@@ -15,7 +15,7 @@ export function TitleCard({ title, rank, compact, variant }: Props) {
     <Link
       to={`/title/${title.id}`}
       className={`title-card${compact ? " is-compact" : ""}${shape === "landscape" ? " is-landscape" : ""}`}
-      aria-label={`${title.name}, ${title.year} ${title.kind}`}
+      aria-label={`${title.name}, ${yearLabel(title)} ${title.kind}`}
     >
       <div className="card-poster">
         <img src={title.poster} alt={`${title.name} key art`} loading="lazy" decoding="async" />
@@ -28,7 +28,7 @@ export function TitleCard({ title, rank, compact, variant }: Props) {
           <span className="card-name">{title.name}</span>
           <span className="card-meta">
             {yearLabel(title)} · {title.kind === "Documentary" ? "Documentary" : title.kind}
-            {title.sourceName ? ` · ${title.sourceName}` : ` · ${title.rating}`}
+            {" · "}{title.rating}
           </span>
         </div>
       </div>

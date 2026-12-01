@@ -23,7 +23,7 @@ const STEPS = [
   {
     number: "01",
     title: "Publish it free",
-    body: "The film stays on your own YouTube channel, Vimeo page or website. EthioFlex does not host, mirror or re-upload video files.",
+    body: "The film stays on your own public channel or website. EthioFlex does not host, mirror or re-upload video files.",
     note: "You keep copyright and any monetization",
   },
   {

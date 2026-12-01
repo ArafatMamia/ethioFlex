@@ -71,6 +71,10 @@ export function YouTubeEmbed({ videoId, titleId, src, title }: Props) {
     let player: Player | undefined;
     let timer: number | undefined;
     let lastSaved = 0;
+    // The IFrame API swaps the element it is given for its own iframe. Handing it
+    // a node React does not render keeps React's tree intact, so unmounting the
+    // player (closing the chat, changing layout, leaving the page) cannot throw.
+    let mount: HTMLDivElement | undefined;
 
     const save = () => {
       try {
@@ -88,7 +92,9 @@ export function YouTubeEmbed({ videoId, titleId, src, title }: Props) {
     loadApi()
       .then((YT) => {
         if (cancelled || !hostRef.current) return;
-        player = new YT.Player(hostRef.current, {
+        mount = document.createElement("div");
+        hostRef.current.appendChild(mount);
+        player = new YT.Player(mount, {
           videoId,
           playerVars: {
             rel: 0,
@@ -125,6 +131,7 @@ export function YouTubeEmbed({ videoId, titleId, src, title }: Props) {
       } catch {
         // Player may already be gone after a failed mount.
       }
+      mount?.remove();
     };
   }, [videoId, titleId]);
 
