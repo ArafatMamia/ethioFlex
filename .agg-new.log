@@ -1,0 +1,52 @@
+
+> ethioflix@0.1.0 aggregate
+> node scripts/aggregate.mjs
+
+Addis Movies         60 films  (rejected: 11 views)
+Addis Films          40 films  (rejected: 19 views)
+ebs cinema            6 films  (rejected: 23 views)
+Diskur Tube           3 films  (rejected: 2 duration, 103 views)
+Negus Film            6 films  (rejected: 1 views)
+Arada Movies         94 films  (rejected: 1 duration, 4 views)
+Tadias Film           3 films  (rejected: 2 duration, 1 views)
+Zenbaba Film          1 films
+Habesha Trill         8 films  (rejected: 6 duration, 1 views)
+Maya Film Production  0 films
+Nahom Multimedia      1 films  (rejected: 1 views)
+Majete Entertainment  2 films  (rejected: 5 duration)
+Haya Hulet Cinema    26 films  (rejected: 1 views)
+Eliana Entertainment 12 films
+Elias Workneh Studio  8 films
+Eskis Films           1 films
+Fikat Films           0 films
+Fikreselassie Entertainment  2 films
+Marza Cinema          4 films
+Mlikit Media          1 films  (rejected: 2 embed)
+MAMA Media            2 films
+Lalibela Entertainment  2 films  (rejected: 5 duration, 4 views)
+Taza Cinema           2 films  (rejected: 9 views)
+Bsola Entertainment   2 films  (rejected: 3 views)
+Ardi Entertainment    1 films  (rejected: 3 duration, 2 views)
+Nolawicinema          1 films
+Betayoo Cinema        0 films  (rejected: 2 views)
+Marken Entertainment  6 films  (rejected: 58 embed, 9 views)
+Wez Wez Movies        5 films  (rejected: 45 views)
+EPHREM MULTIMEDIA     7 films  (rejected: 1 duration, 16 views)
+Netsebraq Media      44 films  (rejected: 313 views)
+Piyasa Cinema         5 films  (rejected: 1 duration, 38 views)
+TEWANAY TV           64 films  (rejected: 2 duration, 79 views)
+Sodere TV            18 films  (rejected: 3 duration, 168 views)
+Old Amharic Movies   22 films  (rejected: 44 views)
+Amharic movies        1 films  (rejected: 17 views)
+Sunshine Media       11 films  (rejected: 1 views)
+Afran Studio          3 films  (rejected: 6 duration, 2 views)
+Habesha Films         3 films  (rejected: 11 views)
+AmharicTV            60 films  (rejected: 39 views)
+Salkan Tube          25 films  (rejected: 2 views)
+Coffee Cinema         2 films  (rejected: 4 views)
+Shemaroo Movies      120 films  (rejected: 128 views)
+Ultra Action Hits    20 films  (rejected: 30 views)
+Archive · United States 89 films  (rejected: 137 duration)
+
+Wrote 764 titles to C:\Users\hp\.config\freebuff-desktop\local-projects\143d8a2e-907f-401d-895d-fcdcc94ddfc8\ethioflix\src\data\aggregated.json
+Categories: {"Bollywood":140,"Ethiopian":545,"Hollywood":79}

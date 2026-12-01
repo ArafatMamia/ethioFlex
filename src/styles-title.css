@@ -1,0 +1,842 @@
+/* ============================================================
+   Title detail + watch screens — player-first cinema layout
+   ============================================================ */
+
+.tpage {
+  padding-top: var(--header-h);
+  padding-bottom: clamp(56px, 7vw, 96px);
+  background: #0a0a0a;
+}
+
+.tcrumb-wrap {
+  border-bottom: 1px solid var(--line);
+  background: #0d0d0d;
+}
+
+.tcrumb {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 11px var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  color: var(--faint);
+  min-width: 0;
+}
+
+.tcrumb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--faint);
+  transition: color 0.15s;
+}
+
+.tcrumb-link:hover {
+  color: var(--red);
+}
+
+.tcrumb-current {
+  color: var(--text-2);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 42ch;
+}
+
+.tcrumb-spacer {
+  flex: 1;
+}
+
+.tcrumb .tbadge {
+  margin-left: auto;
+}
+
+.tstage {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(16px, 2vw, 24px) var(--gutter) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(320px, 1fr);
+  gap: clamp(14px, 1.6vw, 22px);
+  align-items: start;
+}
+
+.tstage-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tframe {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 26px 70px -28px #000;
+}
+
+.tframe-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tframe-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.62), transparent 30%, transparent 62%, rgba(0, 0, 0, 0.82)),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.35), transparent 45%);
+}
+
+.tframe-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px;
+}
+
+.tbadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 3px;
+  background: rgba(22, 22, 22, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--text-2);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(8px);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tbadge-red {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.tbadge-green-dot {
+  background: rgba(70, 211, 105, 0.1);
+  border-color: rgba(70, 211, 105, 0.32);
+  color: var(--green);
+}
+
+.tdot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: 0 0 auto;
+}
+
+.tplay {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  z-index: 2;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 0 46px rgba(229, 9, 20, 0.55);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.tplay:hover {
+  transform: scale(1.06);
+  background: var(--red-deep);
+}
+
+.tframe-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 16px;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.85), transparent);
+  color: var(--text-2);
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+.tstrip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: 8px;
+  background: #171717;
+  border: 1px solid var(--line);
+}
+
+.tstrip-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border-radius: 6px;
+  background: var(--red-soft);
+  border: 1px solid rgba(229, 9, 20, 0.3);
+  color: var(--red);
+}
+
+.tstrip-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.tstrip-copy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.79rem;
+  line-height: 1.5;
+}
+
+.tstrip-copy p:first-child {
+  color: var(--text-2);
+}
+
+.tstrip-copy strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+.tpanel {
+  background: #161616;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: clamp(18px, 2vw, 26px);
+  box-shadow: var(--shadow-md);
+}
+
+.tpanel-flat {
+  box-shadow: none;
+}
+
+.tpanel-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tkicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--red);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.tchip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 3px;
+  background: #242424;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-2);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.tchip-green {
+  color: var(--green);
+  border-color: rgba(70, 211, 105, 0.25);
+}
+
+.tchip-link {
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.tchip-link:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.tpanel h1 {
+  margin: 0.6rem 0 0;
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.tamharic {
+  margin: 0.35rem 0 0;
+  color: var(--red);
+  font-family: var(--ethiopic);
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  font-weight: 600;
+}
+
+.tchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.tactions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.tactions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.tbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 14px;
+  border-radius: 4px;
+  background: #252525;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.tbtn:hover {
+  background: #303030;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.tbtn-primary {
+  background: var(--red);
+  border-color: var(--red);
+  font-weight: 700;
+  box-shadow: 0 8px 22px -10px rgba(229, 9, 20, 0.7);
+}
+
+.tbtn-primary:hover {
+  background: var(--red-deep);
+  border-color: var(--red-deep);
+}
+
+.tbtn-quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.tbtn-quiet:hover {
+  background: #222;
+  color: #fff;
+  border-color: transparent;
+}
+
+.tbtn.is-disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.tfact-list {
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.tfact-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.tfact-list dt {
+  flex: 0 0 auto;
+  color: var(--faint);
+  font-size: 0.75rem;
+}
+
+.tfact-list dd {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.78rem;
+  text-align: right;
+}
+
+.tsection {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(20px, 3vw, 36px) var(--gutter) 0;
+}
+
+.tsplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.tsection-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--red);
+  margin-bottom: 12px;
+}
+
+.tsection-head h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.tsynopsis {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.96rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.tnote {
+  margin: 12px 0 0;
+  color: var(--faint);
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+.toriginal {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: #202020;
+  border-left: 2px solid var(--red);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.toriginal span {
+  color: var(--faint);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.toriginal strong {
+  font-family: var(--ethiopic);
+  font-size: 1.02rem;
+}
+
+.tthemes {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tthemes-label {
+  margin-right: 2px;
+  color: var(--faint);
+  font-size: 0.75rem;
+}
+
+.tmatrix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+  margin: 0;
+}
+
+.tmatrix dt {
+  margin-bottom: 3px;
+  color: var(--faint);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tmatrix dd {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.8rem;
+}
+
+.ttabs {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ttabs::-webkit-scrollbar {
+  display: none;
+}
+
+.ttab {
+  flex: 0 0 auto;
+  padding: 10px 16px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: #1f1f1f;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.ttab:hover {
+  color: #fff;
+  background: #2a2a2a;
+}
+
+.ttab.is-active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.tgrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tcard {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.tcard-art {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #222;
+  border: 1px solid var(--line);
+}
+
+.tcard-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s;
+}
+
+.tcard:hover .tcard-art img {
+  transform: scale(1.04);
+}
+
+.tcard-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.75), transparent 45%);
+}
+
+.tbadge-small {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 6px;
+  font-size: 0.58rem;
+}
+
+.tcard-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.tcard:hover .tcard-play {
+  opacity: 1;
+}
+
+.tcard-name {
+  margin-top: 3px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tcard-meta {
+  color: var(--faint);
+  font-size: 0.72rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tsource-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tsource-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 8px;
+  background: #161616;
+  border: 1px solid var(--line);
+}
+
+.tsource-cell span {
+  color: var(--faint);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.tsource-cell strong {
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.tsource-cell p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.tsource-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--red);
+  font-size: 0.76rem;
+  font-weight: 600;
+  margin-top: auto;
+}
+
+.tsource-link:hover {
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------------------ watch screen */
+
+.twatch-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.twatch-player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 26px 70px -28px #000;
+}
+
+.twatch-player iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.twatch-player .player {
+  height: 100%;
+  border-radius: 0;
+}
+
+.yt-embed-host {
+  position: absolute;
+  inset: 0;
+}
+
+.yt-embed-host iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.tembed-fallback {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  z-index: 3;
+  padding: 4px 8px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.82);
+  color: var(--text-2);
+  font-size: 0.68rem;
+}
+
+.tembed-fallback:hover {
+  color: var(--red);
+}
+
+.tembed-blocked {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.tembed-blocked img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.4;
+}
+
+.tembed-blocked-copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.tembed-blocked-copy p {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--text-2);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* ------------------------------------------------------------ responsive */
+
+@media (max-width: 1100px) {
+  .tstage,
+  .twatch-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .tsplit {
+    grid-template-columns: 1fr;
+  }
+
+  .tgrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tsource-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .tcrumb .tbadge {
+    display: none;
+  }
+
+  .tframe-top .tbadge:not(.tbadge-red) {
+    display: none;
+  }
+
+  .tgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .tstrip {
+    flex-wrap: wrap;
+  }
+
+  .tstrip-copy {
+    flex: 1 1 calc(100% - 60px);
+  }
+
+  .tpanel {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .tplay {
+    width: 60px;
+    height: 60px;
+  }
+
+  .tactions-row {
+    grid-template-columns: 1fr;
+  }
+
+  .tmatrix {
+    grid-template-columns: 1fr;
+  }
+
+  .tsource-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tframe-bottom {
+    font-size: 0.68rem;
+    padding: 10px 12px;
+  }
+
+  .tchips .tchip {
+    font-size: 0.66rem;
+    padding: 4px 8px;
+  }
+}
