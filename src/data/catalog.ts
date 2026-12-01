@@ -485,10 +485,13 @@ const DEMO_TITLES_RAW: Array<Omit<Title, "capabilities">> = [
   },
 ];
 
+const isAmharicCinema = (title: Pick<Title, "category" | "languages">) =>
+  title.category === "Ethiopian" && title.languages.includes("Amharic");
+
 const DEMO_TITLES: Title[] = DEMO_TITLES_RAW.map((title) => ({
   ...title,
   capabilities: SAMPLE_CAPABILITIES,
-}));
+})).filter(isAmharicCinema);
 
 interface AggregatedEntry {
   id: string;
@@ -526,7 +529,7 @@ interface AggregatedCatalog {
 }
 
 /** Real titles collected by `npm run aggregate` from free film sources. */
-const LIVE_TITLES: Title[] = (aggregated as AggregatedCatalog).titles.map((entry) => ({
+const AGGREGATED_TITLES: Title[] = (aggregated as AggregatedCatalog).titles.map((entry) => ({
   id: entry.id,
   name: entry.name,
   amharic: entry.amharic,
@@ -571,6 +574,9 @@ const LIVE_TITLES: Title[] = (aggregated as AggregatedCatalog).titles.map((entry
   downloadUrl: entry.downloadUrl,
 }));
 
+/** EthioFlex is an Amharic-cinema catalog; no Hindi or English titles are exposed. */
+const LIVE_TITLES: Title[] = AGGREGATED_TITLES.filter(isAmharicCinema);
+
 /** The app is driven by live aggregated data; the demo catalog is an offline fallback. */
 export const TITLES: Title[] = LIVE_TITLES.length > 0 ? LIVE_TITLES : DEMO_TITLES;
 
@@ -595,20 +601,11 @@ export const GENRES = [
   "Travel",
 ];
 
-export const LANGUAGES = [
-  "Amharic",
-  "Afaan Oromoo",
-  "Tigrinya",
-  "Somali",
-  "English",
-  "Hindi",
-  "Korean",
-  "French",
-];
+export const LANGUAGES = ["Amharic"];
 
 export const KINDS: Kind[] = ["Film", "Series", "Documentary"];
 
-export const CATEGORIES: Category[] = ["Ethiopian", "Hollywood", "Bollywood"];
+export const CATEGORIES: Category[] = ["Ethiopian"];
 
 export const COUNTRIES = Array.from(new Set(TITLES.map((title) => title.country)));
 
@@ -741,18 +738,6 @@ function liveCollections(list: Title[]): Collection[] {
     "Ethiopian cinema, free",
     "Full Amharic films from Ethiopian channels",
     latest.filter((title) => title.category === "Ethiopian")
-  );
-  push(
-    "bollywood",
-    "Bollywood, free",
-    "Full Hindi films from official studio channels",
-    latest.filter((title) => title.category === "Bollywood")
-  );
-  push(
-    "hollywood",
-    "Hollywood classics",
-    "Public-domain features from the silent era",
-    latest.filter((title) => title.category === "Hollywood")
   );
   push(
     "docs",
@@ -906,9 +891,8 @@ export function similarTitles(title: Title, limit = 6): Title[] {
     .map((entry) => entry.other);
 }
 
-export const LANGUAGES_WITH_CONTENT = Array.from(
-  new Set(TITLES.flatMap((title) => title.languages))
-).sort((a, b) => a.localeCompare(b));
+/** The interface offers one language because the catalog is Amharic-only. */
+export const LANGUAGES_WITH_CONTENT = ["Amharic"];
 
 export const GENRES_WITH_CONTENT = Array.from(new Set(TITLES.flatMap((title) => title.genres))).sort(
   (a, b) => a.localeCompare(b)

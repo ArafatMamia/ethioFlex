@@ -40,12 +40,11 @@ export function Browse() {
           <span className="eyebrow">Discover. Explore. Watch.</span>
           <h1>Your world of free movies.</h1>
           <p className="hub-lede">
-            Ethiopian, Hollywood and Bollywood films gathered from free public sources — official
-            YouTube movie channels and the Internet Archive — then organized by category, language and year. No
-            subscription, no re-uploads.
+            Full-length Amharic films gathered from official Ethiopian YouTube movie channels, then organized
+            by genre, language and year. No subscription, no re-uploads.
           </p>
           <p className="hub-source-note">
-            Collected live from YouTube channels · Internet Archive · 100k+ views · 45 min+
+            Collected from official Ethiopian YouTube channels · 100k+ views · 45 min+
           </p>
           <div className="hub-actions">
             <Link to="/explore" className="btn-primary">
@@ -73,7 +72,7 @@ export function Browse() {
           <div className="hub-head">
             <div>
               <h2 id="categories-title">Browse by category</h2>
-              <p>Ethiopian, Hollywood, Bollywood and cinema from around the world.</p>
+              <p>Amharic cinema from Ethiopian publishers.</p>
             </div>
             <Link to="/explore" className="hub-link">
               Advanced search
@@ -123,7 +122,7 @@ export function Browse() {
           <div className="hub-head">
             <div>
               <h2 id="languages-title">Browse by language</h2>
-              <p>Watch in the language a story was made in, with subtitles where available.</p>
+              <p>The catalog is dedicated to Amharic-language cinema.</p>
             </div>
           </div>
           <div className="language-grid">

@@ -5,7 +5,7 @@ import { TitleCard } from "../components/TitleCard";
 import { usePageTitle } from "../lib/usePageTitle";
 import { SearchIcon, CloseIcon } from "../components/Icons";
 
-const SUGGESTIONS = ["Comedy", "Drama", "Documentary", "Amharic", "Hindi", "2024", "Action"];
+const SUGGESTIONS = ["Comedy", "Drama", "Documentary", "Amharic", "2024", "Action"];
 const TRENDING = TITLES.slice(0, 6).map((title) => title.id);
 
 export function Search() {
@@ -40,8 +40,8 @@ export function Search() {
           <span className="eyebrow">Search</span>
           <h1>What do you want to watch?</h1>
           <p className="page-lede">
-            Search the free catalog by title, actor, director, channel, genre or language. Amharic and English
-            both work — or open <Link to="/explore">Explore</Link> to combine filters.
+            Search the Amharic catalog by title, actor, director, channel, genre or language. Amharic script and
+            English transliterations both work — or open <Link to="/explore">Explore</Link> to combine filters.
           </p>
         </div>
       </header>

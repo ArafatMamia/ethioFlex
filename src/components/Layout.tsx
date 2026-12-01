@@ -52,21 +52,27 @@ export function Layout() {
           </Link>
 
           <nav className="topnav" aria-label="Primary">
-            {NAV.map((item) =>
-              item.to.includes("#") ? (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className={`topnav-link${pathname === "/creators" && hash === "#diaspora" ? " active" : ""}`}
-                >
-                  {item.label}
-                </Link>
-              ) : (
+            {NAV.map((item) => {
+              if (item.to.startsWith("/creators")) {
+                const active =
+                  pathname === "/creators" &&
+                  (item.to.includes("#diaspora") ? hash === "#diaspora" : hash !== "#diaspora");
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    className={`topnav-link${active ? " active" : ""}`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              }
+              return (
                 <NavLink key={item.to} to={item.to} end={item.to === "/"} className="topnav-link">
                   {item.label}
                 </NavLink>
-              )
-            )}
+              );
+            })}
           </nav>
 
           <div className="topbar-actions">
@@ -125,39 +131,32 @@ export function Layout() {
               <span className="brand-word">Ethioflix</span>
             </Link>
             <p>
-              EthioFlex brings movies from free public platforms into one catalog — Ethiopian, Hollywood and
-              Bollywood — so you can discover here and watch at the source.
+              EthioFlex brings free Amharic cinema from Ethiopian publishers into one catalog — discover here
+              and watch at the source.
             </p>
             <p className="footer-tagline">One destination. Multiple sources. Unlimited discovery.</p>
             <span className="free-pill">Free · Source-linked</span>
           </div>
           <div className="footer-col">
-            <h3>Watch</h3>
-            <Link to="/explore?kinds=Film">Films</Link>
-            <Link to="/explore?kinds=Series">Series</Link>
-            <Link to="/explore?kinds=Documentary">Documentaries</Link>
-            <Link to="/browse#top10">Top 10 today</Link>
-          </div>
-          <div className="footer-col">
             <h3>Explore</h3>
-            <Link to="/explore">Advanced search</Link>
-            <Link to="/browse#genres">Genres</Link>
-            <Link to="/browse#languages">Languages</Link>
-            <Link to="/search">Quick search</Link>
+            <Link to="/browse">Browse discovery</Link>
+            <Link to="/explore">Search catalogue</Link>
+            <Link to="/explore?languages=Amharic">Amharic films</Link>
+            <Link to="/explore?languages=Amharic&sort=views">Top 10 today</Link>
           </div>
           <div className="footer-col">
-            <h3>EthioFlex</h3>
-            <Link to="/about">About the platform</Link>
-            <Link to="/about#how">How it works</Link>
-            <Link to="/creators">For filmmakers</Link>
-            <Link to="/about#install">Install the app</Link>
+            <h3>Creators &amp; Ads</h3>
+            <Link to="/creators">Filmmaker portal</Link>
+            <Link to="/creators#how">Indexing rules</Link>
+            <Link to="/creators#diaspora">Diaspora community</Link>
+            <Link to="/about#how">Source policy</Link>
           </div>
           <div className="footer-col">
             <h3>Policy &amp; Trust</h3>
-            <Link to="/about">Source policy</Link>
-            <Link to="/explore?languages=Amharic">Amharic catalog</Link>
-            <Link to="/creators#how">Indexing rules</Link>
-            <Link to="/about#install">PWA install</Link>
+            <Link to="/about">About EthioFlex</Link>
+            <Link to="/about#how">How it works</Link>
+            <Link to="/about#install">Install the app</Link>
+            <Link to="/creators">For filmmakers</Link>
           </div>
         </div>
         <div className="footer-bottom">

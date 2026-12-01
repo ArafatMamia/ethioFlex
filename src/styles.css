@@ -862,8 +862,9 @@ p {
 }
 
 .row.is-ranked .card-poster {
-  width: clamp(118px, 19vw, 164px);
+  width: clamp(180px, 22vw, 260px);
   flex: 0 0 auto;
+  aspect-ratio: 16 / 9;
 }
 
 .rank-num {
@@ -2758,7 +2759,7 @@ p {
   margin: 0 auto;
   padding: 0 var(--gutter) 34px;
   display: grid;
-  grid-template-columns: minmax(0, 1.9fr) repeat(4, minmax(0, 0.68fr));
+  grid-template-columns: minmax(0, 1.9fr) repeat(3, minmax(0, 0.72fr));
   gap: 24px;
 }
 
@@ -3043,7 +3044,7 @@ p {
   }
 
   .row.is-ranked .card-poster {
-    width: 108px;
+    width: 150px;
   }
 
   .rank-num {
@@ -3235,7 +3236,7 @@ p {
 
 .hero-v2 {
   position: relative;
-  min-height: clamp(560px, 78vh, 740px);
+  min-height: clamp(580px, 80vh, 720px);
   display: flex;
   align-items: flex-end;
   padding: calc(var(--header-h) + 56px) 0 clamp(44px, 6vw, 72px);
@@ -3522,6 +3523,7 @@ p {
 }
 
 .resume-strip {
+  width: calc(100% - var(--gutter) * 2);
   max-width: calc(var(--max) - var(--gutter) * 2);
   margin: 18px auto 0;
   padding: 14px 16px;
@@ -3774,7 +3776,7 @@ p {
 
 .shelf-art {
   position: relative;
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 16 / 9;
   border-radius: 0;
   overflow: hidden;
   background: #202020;
@@ -3785,6 +3787,7 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   transition: transform 0.4s ease;
 }
 
@@ -3795,7 +3798,9 @@ p {
 .shelf-art-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, rgba(20, 20, 20, 0.82) 0%, rgba(20, 20, 20, 0.08) 38%, transparent 62%);
+  background:
+    linear-gradient(0deg, rgba(20, 20, 20, 0.78) 0%, rgba(20, 20, 20, 0.12) 34%, transparent 58%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.22), transparent 32%);
 }
 
 .shelf-free {
@@ -3844,14 +3849,15 @@ p {
 
 .shelf-rank {
   position: absolute;
-  left: -3px;
-  bottom: -10px;
-  font-size: clamp(56px, 5.4vw, 72px);
+  left: 4px;
+  bottom: 2px;
+  font-size: clamp(40px, 4.2vw, 56px);
   line-height: 0.8;
   font-weight: 800;
   letter-spacing: -0.08em;
-  color: rgba(51, 51, 51, 0.78);
-  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
+  color: rgba(18, 18, 18, 0.72);
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.72);
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.8);
   pointer-events: none;
   user-select: none;
   transition: color 0.2s ease;
@@ -3883,13 +3889,12 @@ p {
 .shelf-meta h3 {
   font-size: 0.96rem;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.35;
   display: -webkit-box;
-  -webkit-line-clamp: 1;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  min-height: 2.7em;
 }
 
 .shelf-sub {

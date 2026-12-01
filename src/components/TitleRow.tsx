@@ -57,7 +57,6 @@ export function TitleRow({ heading, subtitle, titles, ranked, href, id }: Props)
               title={title}
               rank={ranked ? index + 1 : undefined}
               compact={ranked}
-              variant={ranked ? "poster" : "landscape"}
             />
           </div>
         ))}

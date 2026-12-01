@@ -50,8 +50,6 @@ const ERA_OPTIONS = [
 ];
 
 const PAGE_SIZE = 24;
-const OFFICIAL_COUNT = TITLES.filter((title) => title.rights?.startsWith("Official")).length;
-const ARCHIVE_COUNT = TITLES.filter((title) => title.rights?.startsWith("Public domain")).length;
 const LANGUAGE_COUNTS = new Map(
   LANGUAGES_WITH_CONTENT.map((language) => [
     language,
@@ -85,7 +83,6 @@ export function Explore() {
   const countries = splitList(params.get("countries"));
   const yearFrom = Number(params.get("from")) || undefined;
   const yearTo = Number(params.get("to")) || undefined;
-  const source = params.get("source") ?? "";
   const sort = (params.get("sort") ?? "views") as ExploreSort;
 
   usePageTitle(q ? `Explore “${q}”` : "Explore");
@@ -161,15 +158,11 @@ export function Explore() {
     ]
   );
 
-  const results = useMemo(() => {
-    if (source === "official") return baseResults.filter((title) => title.rights?.startsWith("Official"));
-    if (source === "public") return baseResults.filter((title) => title.rights?.startsWith("Public domain"));
-    return baseResults;
-  }, [baseResults, source]);
+  const results = baseResults;
 
   useEffect(() => {
     setVisible(PAGE_SIZE);
-  }, [q, categories.join(","), kinds.join(","), genres.join(","), languages.join(","), countries.join(","), yearFrom, yearTo, sort, source]);
+  }, [q, categories.join(","), kinds.join(","), genres.join(","), languages.join(","), countries.join(","), yearFrom, yearTo, sort]);
 
   const hasFilters =
     Boolean(q) ||
@@ -179,8 +172,7 @@ export function Explore() {
     languages.length > 0 ||
     countries.length > 0 ||
     Boolean(yearFrom) ||
-    Boolean(yearTo) ||
-    Boolean(source);
+    Boolean(yearTo);
 
   const filterCount =
     categories.length +
@@ -188,8 +180,7 @@ export function Explore() {
     genres.length +
     languages.length +
     countries.length +
-    (yearFrom || yearTo ? 1 : 0) +
-    (source ? 1 : 0);
+    (yearFrom || yearTo ? 1 : 0);
 
   const reset = () => setParams({}, { replace: true });
 
@@ -311,18 +302,6 @@ export function Explore() {
                         {era.label}
                       </option>
                     ))}
-                  </select>
-                  <ChevronRightIcon size={16} />
-                </div>
-              </label>
-
-              <label className="x-facet">
-                <span>Source</span>
-                <div className="x-select">
-                  <select value={source} onChange={(event) => setValue("source", event.target.value)}>
-                    <option value="">All sources</option>
-                    <option value="official">Official uploads ({OFFICIAL_COUNT})</option>
-                    <option value="public">Public-domain archive ({ARCHIVE_COUNT})</option>
                   </select>
                   <ChevronRightIcon size={16} />
                 </div>
@@ -480,17 +459,6 @@ export function Explore() {
                   <CloseIcon size={13} />
                 </button>
               ) : null}
-              {source ? (
-                <button
-                  type="button"
-                  className="x-chip"
-                  onClick={() => setValue("source", "")}
-                  aria-label="Remove source filter"
-                >
-                  <b>Source:</b> {source === "official" ? "Official uploads" : "Public-domain archive"}
-                  <CloseIcon size={13} />
-                </button>
-              ) : null}
               {q ? (
                 <button type="button" className="x-chip" onClick={() => setValue("q", "")} aria-label="Clear search">
                   <b>Search:</b> “{q}”
@@ -539,7 +507,7 @@ export function Explore() {
             <section className={`x-grid is-${view}`} aria-live="polite">
               {shown.map((title) => {
                 const saved = isSaved(title.id);
-                const badge = title.rights?.startsWith("Official") ? "Official source" : "Public domain";
+                const badge = title.rights?.startsWith("Official") ? "Official source" : "Free at source";
                 const views = viewsLabel(title.views);
                 return (
                   <article className="x-card" key={title.id}>
@@ -635,7 +603,7 @@ export function Explore() {
         ) : (
           <div className="empty-state">
             <h2>No titles match</h2>
-            <p>Try fewer filters, another language, or a wider era. The catalog grows every week.</p>
+            <p>Try fewer filters, another genre, or a wider era.</p>
             <button type="button" className="btn-primary" onClick={reset}>
               Reset search
             </button>

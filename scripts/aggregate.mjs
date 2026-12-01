@@ -1349,26 +1349,25 @@ async function main() {
     return;
   }
 
+  // The public catalog is Amharic cinema only; other collections stay out of the payload.
+  const catalogTitles = titles.filter(
+    (title) => title.category === "Ethiopian" && title.languages.includes("Amharic")
+  );
+
   const payload = {
     generatedAt: new Date().toISOString(),
-    sources: [
-      ...SOURCES.map(({ name, platform, url, category }) => ({ name, platform, url, category })),
-      ...ARCHIVE_SOURCES.map((source) => ({
-        name: source.name,
-        platform: source.name,
-        url: "https://archive.org",
-        category: source.category,
-      })),
-    ],
-    counts: titles.reduce((acc, title) => ({ ...acc, [title.category]: (acc[title.category] ?? 0) + 1 }), {}),
-    titles,
+    sources: SOURCES.filter((source) => source.category === "Ethiopian").map(
+      ({ name, platform, url, category }) => ({ name, platform, url, category })
+    ),
+    counts: catalogTitles.reduce((acc, title) => ({ ...acc, [title.category]: (acc[title.category] ?? 0) + 1 }), {}),
+    titles: catalogTitles,
   };
 
   await mkdir(dirname(OUTPUT), { recursive: true });
   await saveStatsCache();
   await saveListingCache();
   await writeFile(OUTPUT, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
-  console.log(`\nWrote ${titles.length} titles to ${OUTPUT}`);
+  console.log(`\nWrote ${catalogTitles.length} titles to ${OUTPUT}`);
   console.log(`Categories: ${JSON.stringify(payload.counts)}`);
   if (failures.length > 0) console.log(`Skipped ${failures.length} source(s).`);
 }

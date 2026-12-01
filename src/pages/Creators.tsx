@@ -5,17 +5,13 @@ import { usePageTitle } from "../lib/usePageTitle";
 import {
   CheckIcon,
   DownloadIcon,
-  ExternalIcon,
   GlobeIcon,
   PlayIcon,
   SparkIcon,
 } from "../components/Icons";
 
 const ETHIOPIAN = TITLES.filter((title) => title.category === "Ethiopian");
-const BOLLYWOOD = TITLES.filter((title) => title.category === "Bollywood");
-const HOLLYWOOD = TITLES.filter((title) => title.category === "Hollywood");
 const OFFICIAL = TITLES.filter((title) => title.rights?.startsWith("Official"));
-const ARCHIVE = TITLES.filter((title) => title.rights?.startsWith("Public domain"));
 const AMHARIC = TITLES.filter((title) => title.languages.includes("Amharic"));
 
 const HERO_FILM =
@@ -84,9 +80,9 @@ const FAQS = [
       "Yes. EthioFlex is a browser-based PWA, so the catalog and search work worldwide. Actual playback depends on the source platform's availability in your country.",
   },
   {
-    question: "What about older and public-domain films?",
+    question: "Does EthioFlex list Hindi or English films?",
     answer:
-      `The catalog includes ${ARCHIVE.length} public-domain archive titles alongside ${OFFICIAL.length} official publisher uploads. Archive downloads are linked only when the archive itself offers them.`,
+      "No. The catalog is dedicated to full-length Amharic cinema from Ethiopian publishers; Hindi, English and other-language titles are not listed.",
   },
 ];
 
@@ -117,9 +113,9 @@ export function Creators() {
             </h1>
 
             <p className="c-lede">
-              EthioFlex is a free discovery catalog for Ethiopian, Hollywood and Bollywood cinema. If you
-              publish a complete film free on your own channel, it can be listed with your title, language and
-              source link — no rights transfer, no paywall, no re-upload.
+              EthioFlex is a free discovery catalog for Amharic and Ethiopian cinema. If you publish a complete
+              Amharic film free on your own channel, it can be listed with your title, language and source link —
+              no rights transfer, no paywall, no re-upload.
             </p>
 
             <div className="c-actions">
@@ -239,19 +235,18 @@ export function Creators() {
             <span className="c-archive-icon">
               <GlobeIcon size={26} />
             </span>
-            <span className="c-kicker">Cultural archives</span>
-            <strong>{ARCHIVE.length}</strong>
+            <span className="c-kicker">Official publisher uploads</span>
+            <strong>{OFFICIAL.length}</strong>
             <p>
-              Public-domain films are included from open archives, with the original archive page credited and
-              downloaded only when the archive itself offers it.
+              Every listed film links to the Ethiopian channel that published it. EthioFlex does not re-upload
+              or mirror the video.
             </p>
-            <Link className="c-text-link" to="/explore?source=public">
-              Explore the archive
-              <ExternalIcon size={14} />
+            <Link className="c-text-link" to="/explore">
+              Explore the catalog
             </Link>
             <div className="c-archive-rule" />
             <span className="c-mini">
-              {AMHARIC.length} Amharic titles · {ETHIOPIAN.length} Ethiopian titles
+              {AMHARIC.length} Amharic titles · {TITLES.length} total
             </span>
           </aside>
         </section>
@@ -266,29 +261,6 @@ export function Creators() {
               The same free catalog works in Addis Ababa, Washington, Toronto, London or Dubai. No account, no
               subscription, and an installable app shell.
             </p>
-          </div>
-
-          <div className="c-region-grid">
-            <Link className="c-region" to="/explore?categories=Ethiopian">
-              <span>Ethiopian</span>
-              <strong>{ETHIOPIAN.length}</strong>
-              <em>Amharic cinema and more</em>
-            </Link>
-            <Link className="c-region" to="/explore?categories=Bollywood">
-              <span>Bollywood</span>
-              <strong>{BOLLYWOOD.length}</strong>
-              <em>Hindi films, free at source</em>
-            </Link>
-            <Link className="c-region" to="/explore?categories=Hollywood">
-              <span>Hollywood</span>
-              <strong>{HOLLYWOOD.length}</strong>
-              <em>Classics and open archives</em>
-            </Link>
-            <Link className="c-region" to="/explore?source=public">
-              <span>Public archive</span>
-              <strong>{ARCHIVE.length}</strong>
-              <em>Pre-1929 open films</em>
-            </Link>
           </div>
 
           <div className="c-install">
